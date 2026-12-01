@@ -10,18 +10,22 @@ For riders who don’t need virtual worlds, avatars or entertainment – just st
 
 ## Features
 - Controls Bluetooth **FTMS** smart trainers (e.g. Wahoo KICKR) in **ERG mode**; optional heart-rate strap and power meter (**power match**: ERG follows your pedals/crank)
-- Adjust while riding: current interval ±5/10 W, whole workout ±1/5 %, pause, skip, +30 s, ERG off / grade
+- Adjust while riding: ±5/10 W or ±1/5 % for the rest of the workout, pause, skip, +30 s, ERG off / grade
 - Sessions generated from **your** numbers: FTP, 10 s, 2 min and 6 min power, endurance zone, max HR
 - Duration slider – longer means more of the same intervals
 - **Session builder**: add increasing / flat / decreasing blocks per zone, select one or a group to move, duplicate or delete, edit single blocks (shape, zone, duration, exact % FTP), undo; or start from a copy of any built-in session
 - **Training** (recovery → sprints, ramp test), **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
-- Countdown beeps and optional voice cues (female or male voice)
+- Countdown beeps (volume: whisper, talk or shout) and optional voice cues (female or male voice)
 - TV mode (full screen, big numbers) and offline use – the hosted version caches itself via `sw.js`
 - Cadence advice per interval, interactive zone graphs with colour-blind-friendly patterns, day/night mode, 4 colour themes
 - Session files: import and export `.zwo` (Zwift), `.erg` and `.mrc`
 - GPX routes: drop in a `.gpx` (Komoot, Strava, Garmin…) and it becomes an ERG session – flats in your endurance zone, climbs by gradient, descents to recover, hairpins a little easier; ride it at real length or condensed
 - Course profile on the ride screen (routes, famous climbs, iconic races): where you are, gradient, distance and time to the top or the next climb
 - Route map for GPX routes: the outline in zone colours with your position – drawn from the file, no map service, works offline
+- **Home dashboard**: last/favourite session, next session in a plan, quick changes to your numbers, progress and what's new
+- **Session & plan links** for coaches and friends – the session travels in the link (after `#`, never sent to a server), in % of FTP
+- **Paste sessions** from a coach or your own AI in a simple text format, and **Copy prompt** with your numbers for the AI you already use – see [FORMAT.md](FORMAT.md)
+- Training summary (last 4 weeks, as text) and all rides as CSV
 - Weekly volume (time and TSS, with weeks of new bests and your biggest week)
 - Personal bests & power curve, milestones, and suggestions to update FTP/profile when you beat them
 - Ride history, `.fit` export with a lap per interval (and `.tcx`), upload shortcuts (Strava, Garmin Connect, intervals.icu, TrainingPeaks, custom), share to coach by e-mail/WhatsApp

@@ -209,6 +209,17 @@ html[data-surface="rivulets"] .m.drip::after{animation:drip 1.6s ease-in forward
 @media (prefers-reduced-transparency:reduce){html[data-surface] :is(.m,.ctl,.panel,.card)::before{display:none}}
 @media (prefers-reduced-motion:reduce){html[data-surface] :is(.m,.ctl,.panel,.card)::before{transition:none}html[data-surface] .m.drip::after{animation:none}}
 .surfPrev{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-4px;margin-right:6px;border:1px solid var(--line);background:var(--panel)}
+.dash h2{margin-bottom:14px}.dash-rides{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.dash-ride{display:flex;flex-direction:column;gap:4px}.dash-ride .go{margin-top:auto;color:var(--accent);font-weight:600;font-size:14px}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}.dash-grid .panel{margin:0}
+.qns{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}.qn .row{gap:6px;flex-wrap:nowrap}.qn b{font-size:24px;min-width:56px;text-align:right}.qn button{min-width:36px;padding:4px 0}
+.dtab{width:100%;border-collapse:collapse;font-size:14px}.dtab td{padding:5px 4px;border-bottom:1px solid var(--line)}.dtab td:last-child{text-align:right;white-space:nowrap}
+.up{color:var(--ok);font-weight:600}.down{color:#e5534b;font-weight:600}
+.news{margin:6px 0 10px;padding-left:18px;font-size:14px}.news li{margin-bottom:6px}.tag.new{background:var(--accent);color:#fff}
+.dash-share{display:flex;flex-direction:column;gap:8px;margin-top:8px}.dash-share button{text-align:left}
+textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2,transparent);color:inherit}
+pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padding:10px;border-radius:8px}
+.pitch{margin-top:16px;padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--panel))}
 .metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .m{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
 .m label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
@@ -251,6 +262,7 @@ body.inride nav,body.inride .menubtn{display:none!important}
   <div class="logo" id="appLogo">OnlyWatts</div>
   <button class="menubtn" data-act="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span aria-hidden="true">☰</span><span id="menuLbl">Workouts</span></button>
   <nav id="nav">
+    <button data-act="tab" data-v="home">Home</button>
     <button data-act="tab" data-v="workouts">Workouts</button>
     <button data-act="tab" data-v="profile">Profile &amp; zones</button>
     <button data-act="tab" data-v="history">History</button>
@@ -285,12 +297,12 @@ const store={
   set(k,v){try{localStorage.setItem('erglite_'+k,JSON.stringify(v))}catch(e){toast('Could not save (storage full?)')}}
 };
 const profile=Object.assign({ftp:250,p10:850,p2:360,p6:300,endLo:'',endHi:'',maxHr:'',weight:''},store.get('profile',{}));
-const settings=Object.assign({course:true,routeMap:true,voice:false,voiceGender:'female',voiceName:'',voiceWarn:10,powerMatch:true,smooth:3,sprintErg:false,autoPause:true,beeps:true,showHr:true,mode:'dark',accent:'blue',patterns:true,cadence:true,
+const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:false,voiceGender:'female',voiceName:'',voiceWarn:10,powerMatch:true,smooth:3,sprintErg:false,autoPause:true,beeps:true,showHr:true,mode:'dark',accent:'blue',patterns:true,cadence:true,
   coachEmail:'',coachWa:'',platform:'strava',customName:'',customUrl:''},store.get('settings',{}));
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.25',
+  version:'0.27',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -333,7 +345,7 @@ function sweatTick(tg){if(!SURFACE_UI||!settings.surface)return;const now=perfor
   if(!ride||!ride.running||!tg)return;const r=(tg.free?1.3:tg.w/F());setSweat(SWEAT.v+(r-.72)*dt*(r>.72?1/240:1/90))}
 applyTheme();
 let rides=store.get('rides',[]);
-const ui={view:'workouts',wid:null,len:1,zoom:false,hover:-1,sim:false};
+const ui={view:'home',wid:null,len:1,zoom:false,hover:-1,sim:false};
 let ride=null;
 const $=(s,el=document)=>el.querySelector(s);
 const F=()=>Math.max(50,+profile.ftp||250);
@@ -710,9 +722,10 @@ function drawEle(w){
   c.fillStyle=`rgba(${INK},.55)`;c.font='10px system-ui';c.fillText(`${mx} m`,2,Y(mx)+4);c.fillText(`${mn} m`,2,Y(mn));
   const st=km>100?20:km>40?10:km>15?5:2;c.textAlign='center';for(let d=0;d<=km;d+=st)c.fillText(`${d} km`,X(d),H-3);c.textAlign='left';
 }
-function customWorkout(c){if(c.route)return routeWorkout(c);return{id:'u-'+c.id,name:c.name||'Untitled session',cat:'Custom',group:'My sessions',custom:c.id,n:[1,1,1,1],label:()=>'',
-  desc:`Your own session · ${c.blocks.length} block${c.blocks.length===1?'':'s'}.`,build:()=>blocksToSegs(c.blocks)}}
-function syncCustom(){for(let i=WORKOUTS.length-1;i>=0;i--)if(WORKOUTS[i].custom)WORKOUTS.splice(i,1);customs.filter(c=>c.blocks.length||c.route).forEach(c=>WORKOUTS.push(customWorkout(c)))}
+function customWorkout(c){if(c.route)return routeWorkout(c);return{id:'u-'+c.id,name:c.name||'Untitled session',cat:c.plan?'Plan':'Custom',group:c.plan?'Plan · '+c.plan:'My sessions',plan:c.plan,custom:c.id,n:[1,1,1,1],label:()=>'',
+  desc:c.desc||`Your own session · ${c.blocks.length} block${c.blocks.length===1?'':'s'}.`,build:()=>blocksToSegs(c.blocks)}}
+function syncCustom(){for(let i=WORKOUTS.length-1;i>=0;i--)if(WORKOUTS[i].custom)WORKOUTS.splice(i,1);customs.filter(c=>c.blocks.length||c.route).forEach(c=>WORKOUTS.push(customWorkout(c)));
+  for(let i=GROUPS.length-1;i>=0;i--)if(GROUPS[i].startsWith('Plan · '))GROUPS.splice(i,1);GROUPS.splice(GROUPS.indexOf('My sessions')+1,0,...[...new Set(customs.filter(c=>c.plan).map(c=>'Plan · '+c.plan))])}
 function saveCustoms(){store.set('custom',customs);syncCustom()}
 function touchC(c){c.updated=Date.now()}
 syncCustom();
@@ -1221,16 +1234,18 @@ function drawRouteMap(cv,route,d){
 function startRideView(){
   const w=WORKOUTS.find(x=>x.id===ui.wid),c=choice(w);const segs=buildW(w,c.n,c.oi);
   ride={course:undefined,w,wname:wName(w,c.n,c.oi),simPM:!BT.connected&&ui.sim&&ui.simPM,segs,total:total(segs),t:0,lastSec:0,running:false,started:false,autoPaused:false,zeroFor:0,done:false,
-    intensity:100,offIdx:-1,offW:0,grade:0,ergOff:false,samples:[],startTs:null,sim:!BT.connected&&ui.sim,lastNow:performance.now(),lastBeep:-1};
+    intensity:100,offs:[],grade:0,ergOff:false,samples:[],startTs:null,sim:!BT.connected&&ui.sim,lastNow:performance.now(),lastBeep:-1};
   ui.view='ride';ui.zoom=false;render();
 }
 function rideTarget(){
   if(!ride)return null;const t=Math.min(ride.t,ride.total-0.001),i=segIdxAt(ride.segs,t);if(i<0)return null;
   const g=ride.segs[i],fr=(t-g.s)/g.d,base=g.w2!=null?g.w+(g.w2-g.w)*fr:g.w;
-  const w=Math.max(0,Math.round(base*ride.intensity/100+(ride.offIdx===i?ride.offW:0)));
+  const w=Math.max(0,Math.round(base*ride.intensity/100+offAt(i)));
   return{i,g,w,free:!!g.free||ride.ergOff,left:g.s+g.d-ride.t};
 }
-const rideTgtFn=(g,fr,i)=>{const b=g.w2!=null?g.w+(g.w2-g.w)*fr:g.w;return b*ride.intensity/100+(ride.offIdx===i?ride.offW:0)};
+/* ± watts: each change applies from that interval to the end of the session (they add up) */
+const offAt=i=>(ride.offs||[]).reduce((a,[k,w])=>k<=i?a+w:a,0);
+const rideTgtFn=(g,fr,i)=>{const b=g.w2!=null?g.w+(g.w2-g.w)*fr:g.w;return b*ride.intensity/100+offAt(i)};
 function recordSample(sec){
   const tg=rideTarget(),p=avgPower(1);
   ride.samples.push({t:sec,ts:Date.now(),tgt:tg?(tg.free?null:tg.w):null,pw:Math.round(p||0),cad:live.cad||0,hr:curHr()||0,spd:live.speed||0});
@@ -1239,14 +1254,20 @@ let wakeLock=null;
 async function keepAwake(){try{if('wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>wakeLock=null)}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ride&&ride.started&&!ride.done)keepAwake()});
 let actx=null;
-function beep(fr=880,d=.12){if(!settings.beeps)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=fr;g.gain.value=.12;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+/* beep volume: whisper (soft sine, as before) · talk (louder, brighter) · shout (two-tone square through a limiter – cuts through music or a race stream) */
+const BEEP_LV={whisper:{g:.12,type:'sine',k:1,n:1,l:'Whisper'},talk:{g:.45,type:'triangle',k:1,n:1,l:'Talk'},shout:{g:.9,type:'square',k:1.3,n:2,l:'Shout'}};
+function beep(fr=880,d=.12,force){if(!settings.beeps&&!force)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended'&&actx.resume)actx.resume().catch(()=>{});
+  const L=BEEP_LV[settings.beepVol]||BEEP_LV.talk,t=actx.currentTime,D=d*L.k;
+  if(!actx._lim){const c=actx.createDynamicsCompressor();c.threshold.value=-8;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.08;c.connect(actx.destination);actx._lim=c}
+  const g=actx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(L.g,t+.006);g.gain.setValueAtTime(L.g,Math.max(t+.007,t+D-.02));g.gain.linearRampToValueAtTime(0,t+D);g.connect(actx._lim);
+  (L.n>1?[fr,fr*1.5]:[fr]).forEach(f=>{const o=actx.createOscillator();o.type=L.type;o.frequency.value=f;o.connect(g);o.start(t);o.stop(t+D+.02)})}catch(e){}}
 /* ================= resume an interrupted ride (save point in local browser storage) ================= */
 const ACTIVE_KEY='erglite_active';
 function saveActive(){
   if(!ride||!ride.started||ride.done)return;
   const S=ride.samples,col=k=>S.map(x=>x[k]);
   const st={v:1,wid:ui.wid,wname:ride.wname,wtest:!!ride.w.test,segs:ride.segs,total:ride.total,t:ride.t,lastSec:ride.lastSec,
-    intensity:ride.intensity,offIdx:ride.offIdx,offW:ride.offW,grade:ride.grade,ergOff:ride.ergOff,startTs:ride.startTs,sim:ride.sim,savedAt:Date.now(),
+    intensity:ride.intensity,offs:ride.offs,grade:ride.grade,ergOff:ride.ergOff,startTs:ride.startTs,sim:ride.sim,savedAt:Date.now(),
     s:{t:col('t'),ts:col('ts'),tgt:col('tgt'),pw:col('pw'),cad:col('cad'),hr:col('hr'),spd:col('spd')}};
   try{localStorage.setItem(ACTIVE_KEY,JSON.stringify(st))}catch(e){}
 }
@@ -1260,7 +1281,7 @@ function rideFromActive(a){
   for(let i=0;i<n;i++)samples.push({t:a.s.t?a.s.t[i]:i+1,ts:a.s.ts[i],tgt:a.s.tgt[i],pw:a.s.pw[i],cad:a.s.cad[i],hr:a.s.hr[i],spd:a.s.spd[i]});
   const w=WORKOUTS.find(x=>x.id===a.wid)||{id:a.wid,name:a.wname,test:a.wtest,lens:[]};
   return{w,wname:a.wname,segs:a.segs,total:a.total,t:a.t,lastSec:a.lastSec,running:false,started:true,autoPaused:false,zeroFor:0,done:false,
-    intensity:a.intensity,offIdx:a.offIdx,offW:a.offW,grade:a.grade,ergOff:a.ergOff,samples,startTs:a.startTs,sim:a.sim,lastNow:performance.now(),lastBeep:-1,resumed:true};
+    intensity:a.intensity,offs:a.offs||(a.offIdx>=0&&a.offW?[[a.offIdx,a.offW]]:[]),grade:a.grade,ergOff:a.ergOff,samples,startTs:a.startTs,sim:a.sim,lastNow:performance.now(),lastBeep:-1,resumed:true};
 }
 function resumeCard(){
   const a=ui.resume;if(!a)return'';
@@ -1331,7 +1352,7 @@ function updateRideUI(force){
    $('#mCadSub').textContent=sub}
   const hr=curHr();$('#mHr').textContent=hr||'—';
   $('#mHrSub').textContent=hr&&+profile.maxHr?(()=>{const r=hr/profile.maxHr,z=HRZ.find(z=>r<z.hi)||HRZ[4];return`${Math.round(r*100)}% max · ${z.n}`})():'';
-  $('#offV').textContent=(ride.offW>=0?'+':'')+(tg&&ride.offIdx===tg.i?ride.offW:0)+' W';
+  {const o=tg?offAt(tg.i):0;$('#offV').textContent=(o>=0?'+':'')+o+' W'}
   $('#intV').textContent=ride.intensity+'%';
   $('#modeBtn').textContent=ride.ergOff?'ERG: OFF':'ERG: ON';$('#modeBtn').className=ride.ergOff?'':'sel';
   $('#gradeV').textContent=ride.grade+'%';
@@ -1426,7 +1447,7 @@ function updateMini(force){
 }
 function rideAct(a,v){
   const tg=rideTarget();
-  if(a==='off'&&tg){if(ride.offIdx!==tg.i){ride.offIdx=tg.i;ride.offW=0}ride.offW+=+v}
+  if(a==='off'&&tg){const l=ride.offs.at(-1);if(l&&l[0]===tg.i)l[1]+=+v;else ride.offs.push([tg.i,+v])}
   if(a==='int')ride.intensity=Math.max(50,Math.min(150,ride.intensity+ +v));
   if(a==='grade')ride.grade=Math.max(-5,Math.min(15,ride.grade+ +v));
   if(a==='mode')ride.ergOff=!ride.ergOff;
@@ -1509,7 +1530,7 @@ function finishRide(){
   if(wakeLock){wakeLock.release().catch(()=>{});wakeLock=null}
   const S=ride.samples,pw=S.map(s=>s.pw),m=metrics(pw),hrs=S.filter(s=>s.hr).map(s=>s.hr);
   let best60=0;{let r=0;for(let i=0;i<pw.length;i++){r+=pw[i];if(i>=60)r-=pw[i-60];if(i>=59)best60=Math.max(best60,r/60)}}
-  const rec={id:Date.now(),date:new Date(ride.startTs||Date.now()).toISOString(),name:ride.wname,
+  const rec={id:Date.now(),date:new Date(ride.startTs||Date.now()).toISOString(),name:ride.wname,wid:ride.w&&ride.w.id,
     dur:S.length,avg:Math.round(m.avg),np:Math.round(m.np),if:+m.if.toFixed(2),tss:Math.round(m.tss),kj:Math.round(m.kj),
     avgHr:hrs.length?Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length):null,maxHr:hrs.length?Math.max(...hrs):null,ftp:F(),
     test:!!ride.w.test,best60:Math.round(best60),sim:ride.sim,segs:ride.segs.map(g=>({s:g.s,d:g.d,w:g.w,w2:g.w2,label:g.label,free:g.free})),
@@ -1608,7 +1629,7 @@ function exportWorkout(kind){
 }
 function mkBlock(p1,p2,d,label,cad,free){
   const f=F(),mid=(p1+p2)/2,b={type:Math.abs(p2-p1)<.005?'flat':p2>p1?'up':'down',z:zoneIdx(mid*f),d:Math.max(1,Math.round(d)),p1:+p1.toFixed(3)};
-  if(b.type!=='flat')b.p2=+p2.toFixed(3);if(label)b.label=String(label).slice(0,60);if(cad)b.cad=cad;if(free)b.free=true;return b}
+  if(b.type!=='flat')b.p2=+p2.toFixed(3);if(label)b.label=clean(label,60);if(cad)b.cad=cad;if(free)b.free=true;return b}
 function parseZWO(text){
   const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.querySelector('parsererror'))throw Error('not valid XML');
   const wk=doc.querySelector('workout');if(!wk)throw Error('no <workout> section');
@@ -1648,7 +1669,7 @@ async function importFiles(files){{const made=[],bad=[];let k=0;
       try{const txt=await f.text();
         if(ext==='gpx'||(/<gpx[\s>]/i.test(txt.slice(0,2000)))){const route=parseGPX(txt,f.name);const c={id:Date.now()+k++,name:route.name,blocks:[],route,updated:Date.now()};customs.push(c);made.push(c);continue}
         const r=ext==='erg'||ext==='mrc'?parseErgMrc(txt,ext):parseZWO(txt);if(!r.blocks.length)throw Error('no intervals found');
-        const c={id:Date.now()+k++,name:(r.name||f.name.replace(/\.[^.]+$/,'')).trim().slice(0,80),blocks:r.blocks,updated:Date.now()};customs.push(c);made.push(c)}
+        const c={id:Date.now()+k++,name:clean(r.name||f.name.replace(/\.[^.]+$/,'')),blocks:r.blocks,updated:Date.now()};customs.push(c);made.push(c)}
       catch(e){bad.push(`${f.name}: ${e.message}`)}}
     if(made.length)saveCustoms();
     if(bad.length)toast(`Couldn’t import ${bad.join(' · ')}`);
@@ -1656,6 +1677,194 @@ async function importFiles(files){{const made=[],bad=[];let k=0;
     else if(made.length===1)openBuilder(made[0].id);
     else if(made.length){ui.group='My sessions';ui.view='workouts';render();toast(`Imported ${made.length} sessions${bad.length?` (${bad.length} failed)`:''}`)}};
  }
+/* ================= Sessions in & out: text, JSON, links (DIY first; handy for coaches and your own AI) ================= */
+const clean=(t,n=80)=>String(t==null?'':t).replace(/[<>"'`&\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
+const FMT_EXAMPLE=`# Plan name            (only when there is more than one session)
+## Session name
+> One line about the session
+10m 50-70% Warm-up
+3x(8m 95% @90rpm Sweet spot, 4m 55% Recovery)
+20s max Sprint
+5m 60-45% Cool-down`;
+const FMT_RULES=`One step per line (or comma-separated inside a repeat like 3x( … )). Duration: 30s, 8m, 1h or 1:30. Power in % of FTP; a ramp is written 50-70%; "max" means an all-out sprint and "free" means ride as you like (ERG is released for both). Optional cadence: @90rpm. Text after that becomes the step's label. Start each session with "## Name"; use "# Name" once on top for a plan of several sessions.`;
+function durTok(t){let m;t=t.toLowerCase().replace(',','.');
+  if(m=t.match(/^(\d+):(\d{2})(?::(\d{2}))?$/))return m[3]!=null?+m[1]*3600+ +m[2]*60+ +m[3]:+m[1]*60+ +m[2];
+  if(m=t.match(/^(\d+)h(\d+)(?:m|min)?$/))return+m[1]*3600+ +m[2]*60;
+  if(m=t.match(/^(\d+)m(?:in)?(\d+)(?:s|sec)?$/))return+m[1]*60+ +m[2];
+  if(m=t.match(/^(\d+(?:\.\d+)?)(h|hr|hrs|hours?|m|min|mins|minutes?|'|s|sec|secs|seconds?|")$/)){const v=+m[1],u=m[2];return Math.round(u[0]==='h'?v*3600:u[0]==='m'||u==="'"?v*60:v)}
+  return null}
+const ZMID=z=>{const Z=zones()[z-1];if(!Z)return null;return z===2?endMid()/F():(Z.lo+Math.min(Z.hi,Z.lo+.3))/2};
+/* one step of text → block */
+function stepBlock(line){
+  let L=' '+line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/,'')+' ',d=null,p1=null,p2=null,cad=null,free=false,max=false,m;
+  const take=re=>{const r=L.match(re);if(r)L=L.replace(r[0],' ');return r};
+  if(m=take(/\s(\d+)\s*h\s*(\d+)\s*(?:m|min)?(?=\s)/i))d=+m[1]*3600+ +m[2]*60;
+  if(d==null){for(const tok of L.trim().split(/\s+/)){const v=durTok(tok);if(v){d=v;L=L.replace(tok,' ');break}}}
+  if(d==null&&(m=take(/\s(\d+(?:[.,]\d+)?)\s*(hours?|hrs?|h|minutes?|mins?|min|m|seconds?|secs?|sec|s)(?=[\s,.;])/i))){const v=+m[1].replace(',','.'),u=m[2].toLowerCase();d=Math.round(u[0]==='h'?v*3600:u[0]==='m'?v*60:v)}
+  if(!d||d<1)return null;
+  if(m=take(/@?\s*(\d{2,3})\s*(?:[-–]\s*(\d{2,3}))?\s*rpm/i))cad=m[2]?[+m[1],+m[2]]:[+m[1]-5,+m[1]+5];
+  if(m=take(/(\d+(?:[.,]\d+)?)\s*%?\s*(?:[-–→>]+|to)\s*(\d+(?:[.,]\d+)?)\s*%/i)){p1=+m[1].replace(',','.')/100;p2=+m[2].replace(',','.')/100}
+  else if(m=take(/(\d+(?:[.,]\d+)?)\s*%/)){p1=p2=+m[1].replace(',','.')/100}
+  else if(m=take(/(\d{2,4})\s*(?:[-–]\s*(\d{2,4}))?\s*w(?:atts?)?\b/i)){p1=+m[1]/F();p2=(m[2]?+m[2]:+m[1])/F()}
+  else if(m=take(/\bz(?:one)?\s*([1-7])\b/i)){p1=p2=ZMID(+m[1])}
+  if(take(/\b(max|all[- ]?out)\b/i))max=true;else if(take(/\b(free(?:\s*ride)?)\b/i))free=true;
+  const label=clean(L.replace(/^[\s\-–:·,|]+|[\s\-–:·,|]+$/g,''),60);
+  if(max)return mkBlock(P().p10*.95/F(),P().p10*.95/F(),d,label||'Max effort',cad||[110,130],true);
+  if(free)return mkBlock(endMid()/F(),endMid()/F(),d,label||'Free ride',cad,true);
+  if(p1==null)return null;
+  return mkBlock(Math.min(3,p1),Math.min(3,p2),d,label,cad)}
+/* expand 3x( … ) repeats */
+function expandRepeats(t){let m,guard=0;
+  while((m=t.match(/(\d+)\s*[x×]\s*\(/i))&&guard++<50){const st=m.index,open=st+m[0].length-1;let dep=0,end=-1;
+    for(let i=open;i<t.length;i++){if(t[i]==='(')dep++;else if(t[i]===')'){dep--;if(!dep){end=i;break}}}if(end<0)break;
+    const n=Math.min(50,+m[1]),inner=t.slice(open+1,end).split(/\n|;|,(?=\s*\S)/).map(x=>x.trim()).filter(Boolean),out=[];
+    for(let k=1;k<=n;k++)inner.forEach((x,j)=>out.push(j===0?`${x} {${k}/${n}}`:x));
+    t=t.slice(0,st)+out.join('\n')+t.slice(end+1)}
+  return t.split('\n').map(l=>{const r=l.match(/^\s*(?:[-*•]\s*)?(\d+)\s*[x×]\s+(.+)$/i);if(!r)return l;const n=Math.min(50,+r[1]),parts=r[2].split(/;|,(?=\s*\S)/).map(x=>x.trim());const out=[];for(let k=1;k<=n;k++)parts.forEach((x,j)=>out.push(j===0?`${x} {${k}/${n}}`:x));return out.join('\n')}).join('\n')}
+function parsePlain(text){
+  const res={plan:'',sessions:[]};let cur=null;const sess=()=>cur||(cur={name:'',desc:'',blocks:[]},res.sessions.push(cur),cur);
+  for(let raw of expandRepeats(text).split('\n')){const l=raw.trim();if(!l||/^```/.test(l))continue;
+    let m;if(m=l.match(/^##+\s*(.+)/)){cur={name:clean(m[1].replace(/\*+/g,'')),desc:'',blocks:[]};res.sessions.push(cur);continue}
+    if(m=l.match(/^#\s*(.+)/)){if(!res.plan&&!res.sessions.length)res.plan=clean(m[1].replace(/\*+/g,''));continue}
+    if(m=l.match(/^>\s*(.+)/)){sess().desc=clean(m[1],240);continue}
+    const parts=l.split(/;|,(?=\s*\d)/);for(const p of parts){let rep='';const q=p.replace(/\{(\d+\/\d+)\}/,(_,x)=>{rep=x;return''});const b=stepBlock(q);
+      if(b){if(rep)b.label=clean(`${b.label||'Interval'} ${rep}`,60);sess().blocks.push(b)}}}
+  res.sessions=res.sessions.filter(s=>s.blocks.length);
+  if(res.sessions.length===1&&!res.sessions[0].name&&res.plan){res.sessions[0].name=res.plan;res.plan=''}
+  return res}
+/* JSON: {"plan":"…","sessions":[{"name":"…","description":"…","steps":[{"d":"10m","from":50,"to":70,"label":"…"},{"repeat":3,"steps":[…]},{"d":"20s","max":true}]}]} */
+function parseJSONSessions(obj){
+  const toSec=s=>typeof s==='number'?s:durTok(String(s).replace(/\s+/g,''))||0;
+  const steps=(arr,out,rep)=>{for(const s of arr||[]){if(!s||typeof s!=='object')continue;
+      if(s.repeat&&Array.isArray(s.steps)){const n=Math.min(50,+s.repeat||1);for(let k=1;k<=n;k++)steps(s.steps,out,`${k}/${n}`);continue}
+      const d=s.sec!=null?+s.sec:s.min!=null?+s.min*60:toSec(s.d??s.duration);if(!(d>0))continue;
+      const cad=Array.isArray(s.cadence)?s.cadence.map(Number):s.cadence?[+s.cadence-5,+s.cadence+5]:null;
+      let lab=clean(s.label||s.name||'',50);const first=out.length===0||rep&&!out._rep?.includes(rep);
+      if(rep&&first){lab=clean(`${lab||'Interval'} ${rep}`,60);(out._rep||(out._rep=[])).push(rep)}
+      if(s.max){out.push(mkBlock(P().p10*.95/F(),P().p10*.95/F(),d,lab||'Max effort',cad||[110,130],true));continue}
+      if(s.free){out.push(mkBlock(endMid()/F(),endMid()/F(),d,lab||'Free ride',cad,true));continue}
+      let p1=s.pct!=null?+s.pct/100:s.from!=null?+s.from/100:s.watts!=null?+s.watts/F():s.zone?ZMID(+s.zone):null,p2=s.to!=null?+s.to/100:p1;
+      if(p1==null||!isFinite(p1))continue;out.push(mkBlock(Math.min(3,p1),Math.min(3,p2),d,lab,cad))}return out};
+  const list=Array.isArray(obj)?obj:obj.sessions||[obj];
+  return{plan:clean(obj.plan||''),sessions:list.slice(0,50).map(s=>({name:clean(s.name||''),desc:clean(s.description||s.desc||'',240),blocks:steps(s.steps||s.blocks,[]).slice(0,400)})).filter(s=>s.blocks.length)}}
+/* anything pasted: OnlyWatts text, JSON, .zwo or .erg/.mrc text – also when wrapped in an AI's reply */
+function parseAny(text){
+  text=String(text||'').replace(/\r/g,'');const fences=[...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map(m=>m[1]);if(fences.length)text=fences.join('\n');
+  const t=text.trim();
+  if(/<workout_file[\s>]|<workout>/i.test(t)){const docs=t.match(/<workout_file[\s\S]*?<\/workout_file>/gi)||[t];
+    return{plan:'',sessions:docs.map(x=>{const r=parseZWO(x);return{name:clean(r.name),desc:'',blocks:r.blocks}}).filter(s=>s.blocks.length)}}
+  if(/\[COURSE DATA\]/i.test(t)){const r=parseErgMrc(t,/MINUTES\s+PERCENT/i.test(t)?'mrc':'erg');return{plan:'',sessions:[{name:clean(r.name),desc:'',blocks:r.blocks}]}}
+  if(/^[\[{]/.test(t)){try{return parseJSONSessions(JSON.parse(t))}catch(e){}}
+  return parsePlain(t)}
+/* ---------- links: the session travels in the part after #, which browsers never send to a server ---------- */
+const appURL=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:((APP.hosts.find(h=>h.url)||{}).url||APP.page);
+const b64u=bytes=>{let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function packShare(plan,sessions){
+  const obj={v:1,p:plan||undefined,s:sessions.map(s=>({n:s.name,ds:s.desc||undefined,b:s.blocks.map(b=>{const a=[b.d,+(+b.p1).toFixed(3),b.type==='flat'?0:+(+b.p2).toFixed(3),b.label||0,b.cad||0,b.free?1:0];while(a.length>2&&!a.at(-1))a.pop();return a})}))};
+  let bytes=new TextEncoder().encode(JSON.stringify(obj)),pre='j';
+  if(window.CompressionStream){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());pre='z'}catch(e){}}
+  return appURL()+'#s='+pre+b64u(bytes)}
+async function unpackShare(code){
+  let bytes=unb64u(code.slice(1));if(code[0]==='z')bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  const o=JSON.parse(new TextDecoder().decode(bytes));
+  return{plan:clean(o.p||''),sessions:(o.s||[]).slice(0,50).map(s=>({name:clean(s.n||''),desc:clean(s.ds||'',240),blocks:(s.b||[]).slice(0,400).filter(a=>Array.isArray(a)&&a[0]>0).map(a=>{
+    const d=Math.min(21600,+a[0]),p1=Math.min(3,Math.max(0,+a[1]||0)),p2=a[2]?Math.min(3,Math.max(0,+a[2])):p1,cad=Array.isArray(a[4])?a[4].slice(0,2).map(Number):null;
+    return mkBlock(p1,p2,d,clean(a[3]||'',60),cad,!!a[5])})})).filter(s=>s.blocks.length)}}
+async function shareOrCopy(url,title,text){
+  if(navigator.share&&/Mobi|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Link copied – paste it in WhatsApp, an e-mail or a message.')}catch(e){prompt('Copy this link:',url)}}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'Copied')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(msg||'Copied')}catch(_){prompt('Copy:',t)}a.remove()}}
+function sessionOf(w){const c=choice(w);
+  if(w.custom&&!w.route){const cc=customs.find(x=>x.id===w.custom);return{name:cc.name,desc:cc.desc||'',blocks:cc.blocks}}
+  return{name:wName(w,c.n,c.oi),desc:clean(w.desc||'',240),blocks:segsToBlocks(buildW(w))}}
+async function checkHash(){
+  const m=location.hash.match(/^#s=([jz][\w-]+)/);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{const inc=await unpackShare(m[1]);if(!inc.sessions.length)throw Error();ui.incoming={...inc,src:'link'};ui.view='incoming';render();scrollTo(0,0)}
+  catch(e){toast('This session link seems incomplete – ask the sender to copy it again.')}}
+function addIncoming(then){
+  const inc=ui.incoming;if(!inc)return;const many=inc.sessions.length>1,plan=many?(inc.plan||`Plan ${new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'})}`):'';const made=[];
+  inc.sessions.forEach((s,k)=>{const c={id:Date.now()+k,name:s.name||(many?`Session ${k+1}`:'Shared session'),blocks:s.blocks,updated:Date.now()};if(s.desc)c.desc=s.desc;if(plan)c.plan=plan;customs.push(c);made.push(c)});
+  saveCustoms();ui.incoming=null;
+  if(made.length===1){ui.wid='u-'+made[0].id;ui.view='preview';render();scrollTo(0,0);toast(`Added to My sessions: ${made[0].name}`)}
+  else{ui.group='Plan · '+plan;ui.view='workouts';render();scrollTo(0,0);toast(`Added ${made.length} sessions as “${plan}”`)}}
+function viewIncoming(){
+  const inc=ui.incoming;if(!inc)return'';const many=inc.sessions.length>1;
+  const cards=inc.sessions.map((s,k)=>{const segs=blocksToSegs(s.blocks);{let t=0;segs.forEach(g=>{g.s=t;t+=g.d})}const m=metrics(perSecond(segs));
+    return`<div class="card" style="cursor:default"><div class="top"><span class="name">${esc(s.name||(many?`Session ${k+1}`:'Shared session'))}</span><span class="tag">${fmtD(total(segs))}</span></div>${thumbSVG(segs)}<div class="small muted">${s.blocks.length} steps · TSS ≈ ${Math.round(m.tss)}${s.desc?' · '+esc(s.desc):''}</div></div>`}).join('');
+  return`<h2>${inc.src==='link'?'A session was shared with you':'Ready to add'}</h2>
+   <p class="muted">${many?`${inc.sessions.length} sessions${inc.plan?` · <b>${esc(inc.plan)}</b>`:''} – they’ll appear together as a plan under Workouts.`:'It’ll appear under My sessions.'} Targets are in % of FTP, so they scale to <b>your</b> ${F()} W.</p>
+   <div class="grid">${cards}</div>
+   <div class="row" style="margin-top:14px"><button class="primary" data-act="addinc">${many?'Add all sessions':'Add to My sessions'}</button><button data-act="tab" data-v="home">Cancel</button></div>`}
+/* ---------- plan with your own AI (nothing is sent anywhere – you copy and paste) ---------- */
+function profileText(){const z=zones().map((Z,i)=>`Z${i+1} ${Z.name} ${i?Math.round(Z.lo*100):'<'+Math.round(Z.hi*100)}${i&&i<6?'–'+Math.round(Z.hi*100):i===6?'+':''}`).join(' · ');
+  return`My numbers: FTP ${F()} W · best 10 s ${P().p10} W · 2 min ${P().p2} W · 6 min ${P().p6} W · endurance (Z2) ${endLo()}–${endHi()} W${profile.maxHr?` · max HR ${profile.maxHr} bpm`:''}${profile.weight?` · rider + bike ${profile.weight} kg`:''}.\nMy zones (% of FTP): ${z}.`}
+function aiPrompt(req,withRides){
+  return`I ride indoors on a smart trainer with OnlyWatts (an ERG app). Please act as my cycling coach.\n\nWhat I’d like: ${req||'…'}\n\n${profileText()}${withRides&&rides.some(r=>!r.sim)?'\n\n'+summaryText(28,true):''}\n\nWrite the session(s) in the OnlyWatts text format below, inside one code block, so I can paste it straight into the app:\n\n${FMT_EXAMPLE}\n\nRules: ${FMT_RULES}`}
+function viewAI(){const req=ui.aiReq||'';
+  return`<h2>Plan with your own AI</h2>
+   <p class="muted">${APP.name} has no AI built in and sends nothing anywhere. Copy a prompt with your numbers to the AI you already use (ChatGPT, Claude, Gemini…), then paste its answer back here. Coaches can use the same format – or just send a session link.</p>
+   <div class="panel"><h3>1 · Ask</h3><label class="small muted">What would you like?</label>
+    <textarea id="aiReq" rows="2" placeholder="e.g. a 60-minute sweet spot session · a 4-week plan to build my 5-minute power, 3 rides a week">${esc(req)}</textarea>
+    <div class="row" style="margin-top:8px"><label class="toggle"><input type="checkbox" id="aiRides" ${ui.aiRides===false?'':'checked'}> Include a summary of my last 4 weeks</label></div>
+    <div class="row" style="margin-top:10px"><button class="primary" data-act="aicopy">Copy prompt</button><span class="small muted">Then paste it into your AI.</span></div></div>
+   <div class="panel"><h3>2 · Paste the answer</h3><label class="small muted">Paste the AI’s reply (or a coach’s session, a .zwo text…) – the session part is picked out automatically.</label>
+    <textarea id="aiPaste" rows="8" placeholder="${esc(FMT_EXAMPLE)}"></textarea>
+    <div class="row" style="margin-top:10px"><button class="primary" data-act="aipaste">Add sessions</button></div></div>
+   <details class="panel"><summary><b>The OnlyWatts text format</b></summary><pre class="fmt">${esc(FMT_EXAMPLE)}</pre><p class="small">${esc(FMT_RULES)}</p><p class="small muted">Also accepted: Zwift .zwo text, .erg/.mrc text and JSON – see FORMAT.md on GitHub.</p></details>`}
+/* ---------- training summary for your AI or coach ---------- */
+function summaryText(days=28,short=false){
+  const list=rides.filter(r=>!r.sim&&Date.now()-r.id<days*864e5),c=curveOf(list.filter(countsForPB));
+  const ln=r=>{const b=rideBests(r)||{};return`${new Date(r.date).toISOString().slice(0,10)} · ${r.name} · ${fmt(r.dur)} · avg ${r.avg} W · NP ${r.np} W · IF ${r.if} · TSS ${r.tss}${r.avgHr?` · HR ${r.avgHr}/${r.maxHr}`:''}${b[300]?` · best 5 min ${b[300]} W`:''}${b[1200]?` · 20 min ${b[1200]} W`:''}`};
+  const wk=weekData().list.slice(-Math.ceil(days/7)).map(w=>`week of ${new Date(w.k).toISOString().slice(0,10)}: ${w.n} ride${w.n===1?'':'s'} · ${fmt(w.sec)} · TSS ${w.tss}`);
+  return`${short?'My last':`${APP.name} training summary – last`} ${days} days${short?'':` (exported ${new Date().toISOString().slice(0,10)})`}:\n${list.length?list.map(ln).join('\n'):'no rides'}\nWeekly: ${wk.join(' | ')}\nBest efforts: ${[5,60,300,1200].filter(D=>c[D]).map(D=>`${pbLabel(D)} ${c[D].w} W`).join(' · ')||'–'}${short?'':'\n\n'+profileText()}`}
+function ridesCSV(){const D=[5,60,300,1200],h=['date','session','duration_s','avg_w','np_w','if','tss','kj','avg_hr','max_hr','ftp',...D.map(x=>'best_'+pbLabel(x).replace(' ','')),'simulated'];
+  const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
+  return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};return[r.date,r.name,r.dur,r.avg,r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,r.ftp,...D.map(x=>b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
+/* ---------- dashboard ---------- */
+const CHANGES=[['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+  ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
+  ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
+  ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
+  ['0.21','Il Lombardia and Milano–Sanremo in Iconic races.']];
+function noteFtp(){const l=store.get('ftpLog',[]),f=+profile.ftp;if(!l.length||l.at(-1)[1]!==f){l.push([Date.now(),f]);store.set('ftpLog',l.slice(-60))}}
+noteFtp();
+function rideWorkout(r){return(r.wid&&WORKOUTS.find(w=>w.id===r.wid))||WORKOUTS.find(w=>w.name===String(r.name).split(' · ')[0])}
+function dashDelta(a,b,unit=''){if(a==null||b==null)return'';const d=a-b;if(!d)return'<span class="muted">=</span>';return`<span class="${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}${unit}</span>`}
+function viewHome(){
+  const real=rides.filter(r=>!r.sim),last=rides[0],lw=last&&rideWorkout(last);
+  const cnt={};real.forEach(r=>{const w=rideWorkout(r);if(w)cnt[w.id]=(cnt[w.id]||0)+1});const favId=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],fav=favId&&WORKOUTS.find(w=>w.id===favId);
+  const plans=[...new Set(customs.filter(c=>c.plan).map(c=>c.plan))].map(p=>{const cs=customs.filter(c=>c.plan===p),done=cs.filter(c=>rides.some(r=>r.wid==='u-'+c.id));const next=cs.find(c=>!done.includes(c));return{p,cs,done,next}});
+  const rcard=(w,title,sub)=>w?`<div class="card dash-ride" data-act="open" data-v="${w.id}"><span class="small muted">${title}</span><b>${esc(w.name)}</b>${thumbSVG(buildW(w),240,40)}<span class="small muted">${sub}</span><span class="go">Open ▶</span></div>`:'';
+  const ride=`<div class="dash-rides">${last&&lw?rcard(lw,'Ride again',`last ridden ${new Date(last.date).toLocaleDateString(undefined,{day:'numeric',month:'short'})}`):''}
+     ${fav&&(!lw||fav.id!==lw.id)?rcard(fav,'Your favourite',`ridden ${cnt[favId]}×`):''}
+     ${plans.filter(x=>x.next).slice(0,2).map(x=>rcard(customWorkout(x.next),`Plan · ${esc(x.p)}`,`next up: ${x.done.length+1} of ${x.cs.length}`)).join('')}
+     ${!last?`<div class="card dash-ride" data-act="tab" data-v="workouts"><span class="small muted">Start here</span><b>Pick a workout</b><span class="small muted">Training, climbs, classics, watch-along sessions – or drop in a GPX route.</span><span class="go">Workouts ▶</span></div>`:''}
+     <div class="card dash-ride" data-act="tab" data-v="ai"><span class="small muted">New session</span><b>Paste or plan</b><span class="small muted">From a coach, a friend or your own AI.</span><span class="go">Open ▶</span></div></div>`;
+  const nums=[['ftp','FTP',5],['p10','10 s',10],['p2','2 min',5],['p6','6 min',5]].map(([k,l,st])=>`<div class="qn"><span class="small muted">${l}</span><div class="row"><button class="minus" data-act="qnum" data-v="${k}:-${st}">−</button><b>${+profile[k]||0}</b><span class="small muted">W</span><button class="plus" data-act="qnum" data-v="${k}:${st}">+</button></div></div>`).join('');
+  const fl=store.get('ftpLog',[]),f0=fl.find(x=>Date.now()-x[0]<90*864e5)||fl.at(-1),fd=f0?F()-f0[1]:0;
+  const wd=weekData(),tw=wd.list.at(-1),pw=wd.list.at(-2);
+  const pr=rides.filter(countsForPB),a=curveOf(recent(pr,42)),b=curveOf(pr.filter(r=>Date.now()-r.id>=42*864e5&&Date.now()-r.id<84*864e5));
+  const eff=[5,60,300,1200].map(D=>`<tr><td>${pbLabel(D)}</td><td><b>${a[D]?a[D].w+' W':'–'}</b></td><td>${a[D]&&b[D]?dashDelta(a[D].w,b[D].w,' W'):'<span class="muted small">–</span>'}</td></tr>`).join('');
+  const seen=store.get('seenVer','0');
+  return`<div class="dash"><h2>${['Good morning','Good afternoon','Good evening'][new Date().getHours()<12?0:new Date().getHours()<18?1:2]} – ready to ride?</h2>
+   ${resumeCard()}${ride}
+   <div class="dash-grid">
+    <div class="panel"><div class="row"><h3 style="margin:0;flex:1">Your numbers</h3><button class="sm" data-act="tab" data-v="profile">All zones →</button></div>
+      <div class="qns">${nums}</div><p class="small muted" style="margin:8px 0 0">Every workout scales from these.${fd?` FTP ${fd>0?'up':'down'} ${Math.abs(fd)} W in the last 3 months.`:''}</p></div>
+    <div class="panel"><div class="row"><h3 style="margin:0;flex:1">Progress</h3><button class="sm" data-act="tab" data-v="history">History →</button></div>
+      ${real.length?`<table class="dtab"><tr><td>This week</td><td><b>${tw.n} ride${tw.n===1?'':'s'} · ${fmt(tw.sec)}</b></td><td>${dashDelta(tw.n,pw.n)}</td></tr><tr><td>TSS</td><td><b>${tw.tss}</b> <span class="small muted">last week ${pw.tss}</span></td><td>${dashDelta(tw.tss,pw.tss)}</td></tr></table>
+      <p class="small muted" style="margin:10px 0 4px">Best efforts, last 6 weeks vs the 6 before</p><table class="dtab">${eff}</table>
+      <p class="small muted" style="margin:8px 0 0">Numbers are just numbers – how you feel counts more.</p>`:'<p class="muted">Your progress shows up here after your first ride.</p>'}</div>
+    <div class="panel"><h3>What’s new</h3><ul class="news">${CHANGES.slice(0,4).map(([v,t])=>`<li>${v>seen&&seen!=='0'?'<span class="tag new">New</span> ':''}<span class="small muted">${v}</span> ${t}</li>`).join('')}</ul><button class="sm" data-act="tab" data-v="about">Everything in ${APP.name} →</button></div>
+    <div class="panel"><h3>Share</h3><div class="dash-share">
+      <button data-act="shareapp">🔗 Share ${APP.name}</button>
+      ${last?`<button data-act="shareride" data-v="${last.id}">⇪ Share your last ride</button>`:''}
+      <button data-act="copysum" ${real.length?'':'disabled'}>📋 Copy training summary</button>
+      <button data-act="tab" data-v="ai">✦ Plan with your own AI</button></div>
+      <p class="small muted" style="margin:8px 0 0">Coaches and friends: open any session and use <b>🔗 Share link</b> – a whole plan can be shared from its group under Workouts.</p></div>
+   </div></div>`}
 function exportRide(id,kind='fit'){
   const r=rides.find(x=>x.id===id)||(ui.lastRec&&ui.lastRec.id===id?ui.lastRec:null);if(!r)return;
   const x=kind==='tcx'?toTCX(r):toFIT(r);if(!x){toast('Detailed data for this older ride is no longer stored.');return false}
@@ -1668,8 +1877,11 @@ function render(){
   const app=$('#app');
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.view||(ui.view==='preview'&&b.dataset.v==='workouts')));
   document.body.classList.toggle('inride',ui.view==='ride');
-  {const names={workouts:'Workouts',preview:'Workouts',profile:'Profile & zones',history:'History',summary:'History',builder:'Builder',about:'About'};const l=$('#menuLbl');if(l)l.textContent=names[ui.view]||'Menu'}
+  {const names={home:'Home',ai:'Plan with AI',incoming:'Workouts',workouts:'Workouts',preview:'Workouts',profile:'Profile & zones',history:'History',summary:'History',builder:'Builder',about:'About'};const l=$('#menuLbl');if(l)l.textContent=names[ui.view]||'Menu'}
   closeMenu();
+  if(ui.view==='home'){app.innerHTML=viewHome();store.set('seenVer',APP.version)}
+  if(ui.view==='ai')app.innerHTML=viewAI();
+  if(ui.view==='incoming')app.innerHTML=viewIncoming();
   if(ui.view==='workouts')app.innerHTML=viewWorkouts();
   if(ui.view==='profile')app.innerHTML=viewProfile();
   if(ui.view==='history'){app.innerHTML=viewHistory();drawPbCurve()}
@@ -1691,7 +1903,7 @@ function viewWorkouts(){
   const g=ui.group||'All',groups=GROUPS.filter(x=>x==='My sessions'||WORKOUTS.some(w=>w.group===x));
   const filt=`<div class="filters">${['All',...groups].map(x=>`<button class="${x===g?'sel':''}" data-act="group" data-v="${x}">${x}</button>`).join('')}</div>`;
   return resumeCard()+warn()+`<h2>Workouts <span class="muted small">· FTP ${F()} W · all targets scale from your profile</span></h2>`+filt+
-   groups.filter(x=>g==='All'||x===g).map(x=>`<h3 class="muted" style="margin:18px 0 10px">${x}</h3><div class="grid">${x==='My sessions'?`<div class="card newcard" data-act="newcustom"><span style="font-size:28px">＋</span><b>New session</b><span class="small muted">Build your own from blocks</span></div><div class="card newcard" data-act="importw"><span style="font-size:24px">⬆</span><b>Import session</b><span class="small muted">GPX route · .zwo · .erg · .mrc</span></div>`:''}${WORKOUTS.filter(w=>w.group===x).map(card).join('')}</div>`).join('');
+   groups.filter(x=>g==='All'||x===g).map(x=>`<h3 class="muted" style="margin:18px 0 10px">${esc(x)}${x.startsWith('Plan · ')?` <button class="sm" data-act="shareplan" data-v="${esc(x.slice(7))}">🔗 Share plan</button> <button class="sm" data-act="delplan" data-v="${esc(x.slice(7))}">Delete plan</button>`:''}</h3><div class="grid">${x==='My sessions'?`<div class="card newcard" data-act="newcustom"><span style="font-size:28px">＋</span><b>New session</b><span class="small muted">Build your own from blocks</span></div><div class="card newcard" data-act="importw"><span style="font-size:24px">⬆</span><b>Import session</b><span class="small muted">GPX route · .zwo · .erg · .mrc</span></div><div class="card newcard" data-act="tab" data-v="ai"><span style="font-size:24px">✦</span><b>Paste or plan</b><span class="small muted">From a coach, a link or your own AI</span></div>`:''}${WORKOUTS.filter(w=>w.group===x).map(card).join('')}</div>`).join('');
 }
 function viewPreview(){
   const w=WORKOUTS.find(x=>x.id===ui.wid),c=choice(w);
@@ -1708,7 +1920,7 @@ function viewPreview(){
    ${w.test?'':`<div class="stats"><div><span>Duration</span><b>${fmt(total(s))}</b></div><div><span>Est. TSS</span><b>${Math.round(m.tss)}</b></div><div><span>IF</span><b>${m.if.toFixed(2)}</b></div><div><span>Avg</span><b>${Math.round(m.avg)} W</b></div><div><span>Work</span><b>${Math.round(m.kj)} kJ</b></div></div>`}
    <div class="chartwrap"><canvas id="prevCv" style="height:220px"></canvas><div class="tip"></div></div>
    <div class="row" style="margin-top:14px">
-     <button class="primary" data-act="ride">Open ride screen ▶</button>
+     <button class="primary" data-act="ride">Open ride screen ▶</button><button data-act="sharew" title="A link with this session – targets in % of FTP, so it scales to whoever opens it">🔗 Share link</button>
      ${w.custom?`${w.route?'<button data-act="editcopy" title="Turn this version into editable blocks in the builder">✎ Edit a copy</button>':`<button data-act="editcustom" data-v="${w.custom}">✎ Edit</button>`}<button data-act="dupcustom" data-v="${w.custom}">⧉ Duplicate</button><button class="danger" data-act="delcustom" data-v="${w.custom}">Delete</button>`:`<button data-act="editcopy">✎ Edit a copy</button>`}
      ${BT.connected?'<span class="small" style="color:var(--ok)">Trainer connected</span>':`<button data-act="trainer">Connect trainer</button><label class="toggle"><input type="checkbox" data-act="sim" ${ui.sim?'checked':''}> Simulate (no trainer)</label>${ui.sim?`<label class="toggle"><input type="checkbox" data-act="simpm" ${ui.simPM?'checked':''}> + power meter (reads 4% low)</label>`:''}`}
      ${BT.pconnected?'<span class="small" style="color:var(--ok)">Power meter connected</span>':'<button data-act="pm">Connect power meter</button>'}
@@ -1733,12 +1945,12 @@ function viewRide(){
     return`<div class="crs${mp?' withmap':''}"><div id="crsTxt" class="crsTxt"></div><div class="crsRow">${pf?'<div class="chartwrap" style="flex:1;min-width:0"><canvas id="crsCv"></canvas></div>':''}${mp?`<canvas id="mapCv" class="mapCv" style="${pf?'':'flex:1'}"></canvas>`:''}</div></div>`})()}
   <div class="chartwrap"><canvas id="rideCv" style="height:min(34vh,300px)"></canvas><div class="tip"></div><button class="zoomBtn" data-ract="zoom">Full / 10 min</button></div>
   <div class="controls">
-    <div class="ctl"><label>This interval</label><div class="row"><button class="minus" data-ract="off" data-v="-10">−10</button><button class="minus" data-ract="off" data-v="-5">−5</button><span class="val" id="offV"></span><button class="plus" data-ract="off" data-v="5">+5</button><button class="plus" data-ract="off" data-v="10">+10</button></div></div>
+    <div class="ctl"><label>Watts – rest of workout</label><div class="row"><button class="minus" data-ract="off" data-v="-10">−10</button><button class="minus" data-ract="off" data-v="-5">−5</button><span class="val" id="offV"></span><button class="plus" data-ract="off" data-v="5">+5</button><button class="plus" data-ract="off" data-v="10">+10</button></div></div>
     <div class="ctl"><label>Intensity – rest of workout</label><div class="row"><button class="minus" data-ract="int" data-v="-5">−5</button><button class="minus" data-ract="int" data-v="-1">−1</button><span class="val" id="intV"></span><button class="plus" data-ract="int" data-v="1">+1</button><button class="plus" data-ract="int" data-v="5">+5</button></div></div>
     <div class="ctl"><label>Mode / grade when free</label><div class="row"><button data-ract="mode" id="modeBtn">ERG</button><span class="row" id="gradeRow" style="flex:1;flex-wrap:nowrap"><button class="minus" data-ract="grade" data-v="-1">−</button><span class="val" id="gradeV"></span><button class="plus" data-ract="grade" data-v="1">+</button></span></div></div>
     <div class="ctl"><label>Workout</label><div class="row"><button data-ract="pause" id="pauseBtn">Start</button><button data-ract="extend">+30 s</button><button data-ract="skip">Skip ▸▸</button></div></div>
   </div>
-  <div class="keys">Keyboard: Space start/pause · ↑/↓ intensity ±1% · ←/→ interval ±5 W · T TV mode</div>
+  <div class="keys">Keyboard: Space start/pause · ↑/↓ intensity ±1% · ←/→ ±5 W · T TV mode</div>
   <div class="tvhint">Tap the screen for controls · Space pause · ↑/↓ intensity · ←/→ ±5 W · T or Esc to exit</div>
   </div>`;
 }
@@ -1757,7 +1969,7 @@ function viewProfile(){
    <div class="small muted" style="margin-top:10px">W/kg-free ratios: 10 s = ${(P().p10/f).toFixed(1)}× FTP · 2 min = ${(P().p2/f).toFixed(2)}× · 6 min = ${(P().p6/f).toFixed(2)}×</div></div>
   <div class="panel"><h3>Power zones</h3><div class="zbar">${bar}</div><table><tr><th>Zone</th><th>% FTP</th><th>Watts</th>${settings.cadence?'<th>Cadence advice</th>':''}</tr>${zrows}</table>${hrt}</div>
   ${restorePanel()}${backupPanel()}
-  <div class="panel"><h3>Ride settings</h3><div class="row" style="gap:18px">${chk('sprintErg','Keep ERG on during sprints')}${chk('autoPause','Auto-pause when you stop pedalling')}${chk('beeps','Countdown beeps')}${chk('showHr','Show HR line on graph')}${chk('cadence','Cadence advice')}</div>
+  <div class="panel"><h3>Ride settings</h3><div class="row" style="gap:18px">${chk('sprintErg','Keep ERG on during sprints')}${chk('autoPause','Auto-pause when you stop pedalling')}${chk('beeps','Countdown beeps')}<span class="row" style="gap:4px"><span class="small muted">Beep volume</span>${Object.entries(BEEP_LV).map(([k,L])=>`<button class="sm ${(settings.beepVol||'talk')===k?'sel':''}" data-act="beepvol" data-v="${k}" title="Plays a test beep">${L.l}</button>`).join('')}</span>${chk('showHr','Show HR line on graph')}${chk('cadence','Cadence advice')}</div>
    <div class="row" style="margin-top:12px"><span class="lab">Voice cues</span>${VOICE.ok?`${chk('voice','Announce the next interval')}
      ${[['female','Female voice'],['male','Male voice']].map(([g,l])=>`<button class="sm ${!settings.voiceName&&settings.voiceGender===g?'sel':''}" data-act="vgender" data-v="${g}">${l}</button>`).join('')}
      <select id="vName" class="vsel" aria-label="Voice"><option value="">${VOICE.list.length?'Automatic ('+esc((getVoice()||{}).name||'default')+')':'Default voice'}</option>${VOICE.list.map(v=>`<option value="${esc(v.name)}" ${settings.voiceName===v.name?'selected':''}>${esc(v.name)} · ${esc(v.lang)}${v.localService?'':' · online'}</option>`).join('')}</select>
@@ -1964,7 +2176,7 @@ function weekPanel(){
    <div class="wks">${bars}</div>
    <p class="small muted" style="margin:10px 0 0">TSS (Training Stress Score) estimates load from power and duration – 100 is roughly one hour flat out at FTP. It’s just a number: how you feel, mentally and physically, matters more than any calculation. Use it to spot trends, not as a target.</p></div>`}
 function viewHistory(){
-  const top=`<h2>History</h2>${restorePanel()}${weekPanel()}${pbPanel()}${backupPanel()}`;
+  const top=`<h2>History</h2>${restorePanel()}${weekPanel()}${pbPanel()}${rides.length?`<div class="row" style="margin:0 0 14px"><button data-act="copysum">📋 Copy training summary</button><button data-act="csv">⬇ All rides as CSV</button><span class="small muted">For your coach, a spreadsheet or your own AI.</span></div>`:''}${backupPanel()}`;
   if(!rides.length)return top+'<p class="muted">No rides yet.</p>';
   return top+`<div class="grid">`+rides.map(r=>{
     const segs=r.segs||[];
@@ -2019,7 +2231,7 @@ function viewAbout(){
    <li>The feedback form below is sent via Formspree only when you press Send.</li></ul></div>
   <div class="panel"><h3>What’s in it</h3>
    <details open><summary>Riding</summary><ul>
-    <li><b>ERG mode</b> for Bluetooth FTMS smart trainers (e.g. Wahoo KICKR), with adjustments while you ride: this interval ±5/10 W, the rest of the workout ±1/5 %, pause, skip, +30 s, or ERG off with a grade.</li>
+    <li><b>ERG mode</b> for Bluetooth FTMS smart trainers (e.g. Wahoo KICKR), with adjustments while you ride: ±5/10 W or ±1/5 % for the rest of the workout, pause, skip, +30 s, or ERG off with a grade.</li>
     <li><b>Power meter &amp; power match</b>: connect pedals or a crank and ERG follows <i>their</i> numbers, so indoor and outdoor data match. Falls back to the trainer’s power if the meter drops out.</li>
     <li><b>Heart-rate strap</b>, with heart-rate zones when you enter your max heart rate.</li>
     <li><b>Cadence advice</b> per interval, shown live (green when you’re in range).</li>
@@ -2038,6 +2250,11 @@ function viewAbout(){
     <li><b>Race themes</b>: time trial, track sprint and endurance, cyclocross (flat, climbing, sand, snow &amp; mud).</li>
     <li><b>Session builder</b>: drag increasing, flat or decreasing blocks per zone onto a timeline; move, duplicate or delete groups; or start from a copy of any session.</li>
     <li><b>Session files</b>: import and export Zwift .zwo, .erg and .mrc.</li>
+    <li><b>Home</b>: your last and favourite sessions, the next one in a plan, quick changes to your numbers, progress (this week and best efforts vs the 6 weeks before) and what’s new.</li>
+    <li><b>Session & plan links</b>: open any session and press <i>🔗 Share link</i> – or share a whole plan from its group. The session travels inside the link (after the #, which is never sent to a server) and targets are in % of FTP, so they fit whoever opens it. Made for coaches and training buddies.</li>
+    <li><b>Paste or plan with your own AI</b>: paste a session from a coach, a .zwo text or an AI’s answer, in a simple text format (<i>3x(8m 95%, 4m 55%)</i>). <i>Copy prompt</i> puts your numbers and the format on the clipboard for the AI you already use – ${APP.name} itself has no AI and sends nothing.</li>
+    <li><b>Beep volume</b>: whisper, talk or shout – the shout is a sharper two-tone beep that cuts through music or a race stream. Set it under Ride settings; each choice plays a test beep.</li>
+    <li><b>Training summary</b>: copy your last 4 weeks as text, or all rides as CSV, for a coach, a spreadsheet or your AI.</li>
     <li><b>GPX routes</b>: drop in a .gpx (from Komoot, Strava, Garmin…) and it becomes an ERG session – flats in your endurance zone, climbs by gradient, descents to recover, hairpins a little easier. Ride it at real length or condensed with the duration slider.</li>
     <li><b>Course profile</b> on the ride screen for GPX routes, Famous climbs and Iconic races: a dot shows where you are, with the gradient, distance and time to the top – or to the next climb. For the climbs and races it’s a guesstimate from the efforts, meant as an effort gauge. Toggle it with <i>⛰ Profile</i>.</li>
     <li><b>Route map</b> for GPX routes: the route’s outline in zone colours with your position – drawn from the file itself, so no map service, no data and it works offline. Toggle it with <i>🗺 Map</i>. (Routes imported before version 0.24: import the .gpx again to get the map.)</li></ul></details>
@@ -2099,7 +2316,10 @@ function viewAbout(){
     <li><b>Made by</b> ${esc(APP.author)} – ${esc(APP.role)}</li>
     <li><b>Website</b> <a href="${esc(APP.website)}" target="_blank" rel="noopener">${esc(APP.website.replace(/^https?:\/\/(www\.)?/,''))}</a>${APP.page?` · <a href="${esc(APP.page)}" target="_blank" rel="noopener">${APP.name} page</a>`:''}</li>
     ${APP.github?`<li><b>Source code</b> <a href="${esc(APP.github)}" target="_blank" rel="noopener">${esc(APP.github.replace(/^https?:\/\//,''))}</a> – issues and pull requests welcome</li>`:''}
-   </ul></div>
+   </ul>
+   <div class="pitch"><h3 style="margin:0 0 6px">Your own ${APP.name}?</h3>
+    <p style="margin:0 0 10px">Want a branded or customised version for your product, (cycling) team, club, company, event or store? Your name, colours and logo, your own sessions, plans and routes – contact me and I’ll make it happen.</p>
+    <button class="primary" data-act="pitch">Let’s talk</button></div></div>
   <div class="panel small muted"><h3>Good to know</h3><ul>
    <li>Works with smart trainers that support Bluetooth FTMS (e.g. Wahoo KICKR with current firmware) in Chrome or Edge on desktop and Android, or the Bluefy browser on iPad/iPhone.</li>
    <li>Race and climb sessions are interpretations of each course’s character, condensed for the trainer – not exact replicas.</li>
@@ -2128,7 +2348,19 @@ document.addEventListener('click',e=>{
   const r=e.target.closest('[data-ract]');if(r&&ride){rideAct(r.dataset.ract,r.dataset.v);return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
   if(b.tagName==='A')e.preventDefault();
-  if(a==='tab'){ui.view=v;render();scrollTo(0,0)}
+  if(a==='tab'){if(ui.view==='ai'){const q=$('#aiReq');if(q)ui.aiReq=q.value}ui.view=v;render();scrollTo(0,0)}
+  if(a==='addinc')addIncoming();
+  if(a==='pitch'){const f=$('#fbForm');if(f){f.subject.value=`A branded ${APP.name}`;f.message.placeholder='Tell me a bit about your team, club, company, event or store – and what you have in mind.';f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>f.message.focus(),400)}}
+  if(a==='beepvol'){settings.beepVol=v;store.set('settings',settings);render();beep(880,.12,true);setTimeout(()=>beep(1320,.25,true),350)}
+  if(a==='aicopy'){ui.aiReq=$('#aiReq').value.trim();ui.aiRides=$('#aiRides').checked;copyText(aiPrompt(ui.aiReq,ui.aiRides),'Prompt copied – paste it into your AI.')}
+  if(a==='aipaste'){const t=$('#aiPaste').value;let r;try{r=parseAny(t)}catch(e){r={sessions:[]}}if(!r.sessions.length){toast('No sessions found – check the format below.');return}ui.incoming={...r,src:'paste'};ui.view='incoming';render();scrollTo(0,0)}
+  if(a==='sharew'){const w=WORKOUTS.find(x=>x.id===ui.wid);if(w){const s=sessionOf(w);packShare('',[s]).then(u=>shareOrCopy(u,s.name,`${s.name} – a session for ${APP.name}`))}}
+  if(a==='shareplan'){const cs=customs.filter(c=>c.plan===v);packShare(v,cs.map(c=>({name:c.name,desc:c.desc,blocks:c.route?segsToBlocks(buildW(customWorkout(c))):c.blocks}))).then(u=>shareOrCopy(u,v,`${v} – a training plan for ${APP.name}`))}
+  if(a==='delplan'&&confirm(`Delete the plan “${v}” and its sessions?`)){customs=customs.filter(c=>c.plan!==v);saveCustoms();ui.group='All';render()}
+  if(a==='shareapp')shareOrCopy(appURL(),APP.name,`${APP.name} – a free, minimalist ERG trainer app. No account, no tracking.`);
+  if(a==='copysum')copyText(summaryText(28),'Training summary copied (last 4 weeks).');
+  if(a==='csv'){const bl=new Blob([ridesCSV()],{type:'text/csv'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=`${APP.name.toLowerCase()}-rides.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+  if(a==='qnum'){const[k,d]=v.split(':');profile[k]=Math.max(k==='ftp'?50:10,(+profile[k]||0)+ +d);store.set('profile',profile);noteFtp();render()}
   if(a==='group'){ui.group=v;render()}
   if(a==='togglemode'||a==='setmode'){settings.mode=a==='setmode'?v:(settings.mode==='light'?'dark':'light');store.set('settings',settings);applyTheme();render()}
   if(a==='setaccent'){settings.accent=v;store.set('settings',settings);applyTheme();render()}
@@ -2170,7 +2402,7 @@ document.addEventListener('click',e=>{
   if(a==='importw')pickImport();
   if(a==='delride'&&confirm('Delete this ride?')){rides=rides.filter(x=>x.id!==+v);deleteRide(+v);ui.view='history';render()}
   if(a==='setprof'){e.preventDefault();const[k,w]=v.split(':');setProf(k,+w)}
-  if(a==='setftp'){profile.ftp=+v;store.set('profile',profile);toast('FTP set to '+v+' W');ui.view='profile';render()}
+  if(a==='setftp'){profile.ftp=+v;store.set('profile',profile);noteFtp();toast('FTP set to '+v+' W');ui.view='profile';render()}
 });
 /* drag & drop files anywhere: .gpx routes and .zwo/.erg/.mrc sessions */
 document.addEventListener('dragover',e=>{if(ui.view==='ride'||drag)return;if([...(e.dataTransfer&&e.dataTransfer.types||[])].includes('Files')){e.preventDefault();document.body.classList.add('dropping')}});
@@ -2199,7 +2431,7 @@ document.addEventListener('change',e=>{
   if(ui.view==='builder'&&['bName','bDur','bP1','bP2','bLabel'].includes(t.id)){bInput(t);return}
   if(t.id==='vName'){settings.voiceName=t.value;store.set('settings',settings);render();say('Hello, this is my voice.',true);return}
   if(t.dataset.sx){settings[t.dataset.sx]=t.value.trim();store.set('settings',settings);if(t.dataset.sx.startsWith('custom'))render()}
-  if(t.dataset.pf){profile[t.dataset.pf]=t.value===''?'':+t.value;store.set('profile',profile);render()}
+  if(t.dataset.pf){profile[t.dataset.pf]=t.value===''?'':+t.value;store.set('profile',profile);noteFtp();render()}
 });
 window.addEventListener('resize',()=>{setChip();if(ui.view==='preview'||ui.view==='summary'||ui.view==='ride')render()});
 window.addEventListener('beforeunload',e=>{if(ride&&ride.started&&!ride.done){e.preventDefault();e.returnValue=''}});
@@ -2212,6 +2444,7 @@ updateOnline();
 /* offline start for the hosted (https) version: a small service worker caches the app after the first visit */
 if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 checkResume();
+window.addEventListener('hashchange',checkHash);checkHash();
 </script>
 </body>
 </html>
