@@ -21,7 +21,7 @@ For riders who don’t need virtual worlds, avatars or entertainment – just st
 - Sessions generated from **your** numbers: FTP, 10 s, 2 min and 6 min power, endurance zone, max HR
 - Duration slider – longer means more of the same intervals
 - **Session builder**: add increasing / flat / decreasing blocks per zone, select one or a group to move, duplicate or delete, edit single blocks (shape, zone, duration, exact % FTP), undo; or start from a copy of any built-in session
-- **Training** in five sections – Recovery, Endurance (Z2), Aerobic, 6- & 2-minute blocks, Sprints – 50 sessions plus a ramp test, short efforts set from your own power curve; **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
+- **Training** in five sections – Recovery, Endurance (Z2), Aerobic, 6- & 2-minute blocks, Sprints – 52 sessions plus a ramp test, short efforts set from your own power curve; **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
 - Countdown beeps (volume: whisper, talk or shout) and optional voice cues (female or male voice)
 - TV mode (full screen, big numbers) and offline use – the hosted version caches itself via `sw.js`
 - Cadence advice per interval, interactive zone graphs with colour-blind-friendly patterns, day/night mode, 4 colour themes
