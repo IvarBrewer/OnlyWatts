@@ -1,6 +1,13 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-horizontal-white.svg">
+    <img src="brand/logo-horizontal-colour.svg" alt="OnlyWatts" width="440">
+  </picture>
+</p>
+
 # OnlyWatts
 
-**A minimalist, free ERG trainer app for smart trainers.**
+**A minimalist, free ERG trainer app for smart trainers.** Try it: [ivarbrewer.github.io/OnlyWatts](https://ivarbrewer.github.io/OnlyWatts/) – it can be installed on a phone, tablet or computer like an app.
 For riders who don’t need virtual worlds, avatars or entertainment – just structured sessions, clear numbers and their own judgement.
 
 ![Ride screen](screenshots/ride-dark.jpg)
@@ -14,7 +21,7 @@ For riders who don’t need virtual worlds, avatars or entertainment – just st
 - Sessions generated from **your** numbers: FTP, 10 s, 2 min and 6 min power, endurance zone, max HR
 - Duration slider – longer means more of the same intervals
 - **Session builder**: add increasing / flat / decreasing blocks per zone, select one or a group to move, duplicate or delete, edit single blocks (shape, zone, duration, exact % FTP), undo; or start from a copy of any built-in session
-- **Training** (recovery → sprints, ramp test), **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
+- **Training** in five sections – Recovery, Endurance (Z2), Aerobic, 6- & 2-minute blocks, Sprints – 50 sessions plus a ramp test, short efforts set from your own power curve; **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
 - Countdown beeps (volume: whisper, talk or shout) and optional voice cues (female or male voice)
 - TV mode (full screen, big numbers) and offline use – the hosted version caches itself via `sw.js`
 - Cadence advice per interval, interactive zone graphs with colour-blind-friendly patterns, day/night mode, 4 colour themes
