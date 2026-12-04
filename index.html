@@ -241,6 +241,16 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 .wsec-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:none;border:0;border-radius:0;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:64px}
 .wsec.fixed .wsec-h{cursor:default}button.wsec-h:hover{background:rgba(var(--ink),.04)}
 .wsec-bar{width:5px;align-self:stretch;border-radius:3px;flex:none}
+#gearCtl .gearval{font-size:34px;font-weight:800;min-width:52px;text-align:center;font-variant-numeric:tabular-nums}.gearval.bump{animation:gb .18s}@keyframes gb{50%{transform:scale(1.18)}}
+#gearCtl.dim .gearval{opacity:.45}button.big{min-width:56px;font-size:24px}
+@media (prefers-reduced-motion:reduce){.gearval.bump{animation:none}}
+.shiftmode .metrics,.shiftmode #rideCv,.shiftmode .crs{touch-action:none;user-select:none;-webkit-user-select:none}
+#gearFlash{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);z-index:60;pointer-events:none;opacity:0;display:flex;flex-direction:column;align-items:center;
+  background:rgba(10,12,16,.78);color:#fff;border-radius:28px;padding:14px 34px 12px;min-width:150px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#gearFlash b{font-size:88px;line-height:1;font-variant-numeric:tabular-nums}#gearFlash span{font-size:22px;color:var(--accent)}#gearFlash small{font-size:15px;opacity:.75;margin-top:2px}
+#gearFlash.show{animation:gf .9s ease-out}@keyframes gf{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#gearFlash.show{animation:gfr .9s}@keyframes gfr{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}}
+@media (pointer:coarse){#gearCtl button.big{min-height:76px;min-width:92px;font-size:32px}#gearCtl .gearval{font-size:40px}}
 .wbadge{width:42px;height:42px;flex:none;display:block}.wbadge text{fill:#fff;font-weight:900;font-size:22px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:2px}
 .wsec-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(var(--ink),.08);flex:none}
 .wsec-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.wsec-t b{font-size:17px}
@@ -257,7 +267,15 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 .m.big b{font-size:44px}
 .m span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #banner{display:none;text-align:center;padding:10px;border-radius:10px;font-weight:700;color:#fff}
-.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.controls{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:8px}
+.controls .ctl>label{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:22px;white-space:nowrap;overflow:hidden}
+.ctl label .small{text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+.unitsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.ctl .unitsw button{padding:2px 9px;font-size:12px;flex:none;border:0;border-radius:0;min-height:0;font-weight:700}
+.ctl .unitsw button.sel{background:var(--accent);color:#fff}
+.ctl .val small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.ctl button b{display:block;font-size:19px;line-height:1.1}.ctl button small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.controls .ctl>.row{align-items:stretch}.controls .ctl>.row>button,#gradeRow>button{height:64px;min-height:64px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center}.controls .ctl>.row>.val,#gradeRow>.val{align-self:center}#gradeRow{align-items:stretch}
+#modeBtn{flex:1}#gradeRow button{flex:none;width:40px}#gradeRow .val{min-width:44px}#modeBtn b,#pauseBtn b{font-size:18px}
 .ctl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .ctl>label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:6px}
 .ctl .row{flex-wrap:nowrap;justify-content:space-between}
@@ -333,7 +351,7 @@ const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:fal
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.32',
+  version:'0.35',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -381,7 +399,7 @@ function sweatTick(tg){if(!SURFACE_UI||!settings.surface)return;const now=perfor
   if(!ride||!ride.running||!tg)return;const r=(tg.free?1.3:tg.w/F());setSweat(SWEAT.v+(r-.72)*dt*(r>.72?1/240:1/90))}
 applyTheme();
 let rides=store.get('rides',[]);
-const ui={view:'home',wid:null,len:1,zoom:false,hover:-1,sim:false};
+const ui={adjUnit:store.get('adjUnit','w'),view:'home',wid:null,len:1,zoom:false,hover:-1,sim:false};
 let ride=null;
 const $=(s,el=document)=>el.querySelector(s);
 const F=()=>Math.max(50,+profile.ftp||250);
@@ -673,6 +691,9 @@ const spr=(sec,label)=>seg(sec/60,pd(sec)*.95,label,sec<=20&&!settings.sprintErg
 const swarm=()=>[...wu(),seg(5,endMid(),'Endurance'),seg(10/60,1.2*F(),'Opener'),seg(110/60,.5*F(),'Easy')];
 const WSEC={'Recovery':['recovery'],'Endurance (Z2)':['endurance','surges'],'Aerobic':['tempo','sweetspot','threshold','overunder'],'6- & 2-minute blocks':['vo2-3','vo2-4','2040','3030','4020','anaerobic'],'Sprints':['sprint']};
 WORKOUTS.push(
+ {id:'freeride',name:'Free ride (virtual gears)',cat:'Free',group:'My sessions',n:[10,240,60,10],label:n=>n+' min',startFree:true,
+  desc:'No targets, no ERG: the trainer feels like the road and you shift virtual gears – on screen, with the keyboard or a cheap Bluetooth clicker. Perfect for a single-speed bike.',
+  build:n=>[ramp(5,.45*F(),endLo(),'Warm-up'),...block(n*60,()=>[seg(10,endMid(),'Free ride',{free:true,cad:[80,100]})]),ramp(5,endLo(),.45*F(),'Cool-down')]},
  /* ---------- 1 · Recovery ---------- */
  {id:'rec-spinups',name:'Recovery + spin-ups',cat:'Recovery',group:'Recovery',n:[3,14,6,1],label:n=>n*5+' min easy',
   desc:'Very easy riding with a 30-second high-cadence spin-up every 5 minutes – same low watts, just quicker legs.',
@@ -1231,12 +1252,22 @@ function onIBD(e){
   if(f&512&&has(1)){live.trainerHr=dv.getUint8(i)||null;i+=1}
 }
 function sendErg(w){w=Math.max(0,Math.min(2000,Math.round(w)));BT.lastMode='erg';BT.lastW=w;return cpWrite([0x05,w&255,(w>>8)&255])}
-function sendSim(grade){const g=Math.round(grade*100);BT.lastMode='sim';BT.lastGrade=grade;return cpWrite([0x11,0,0,g&255,(g>>8)&255,40,51])}
+/* ---- virtual shifting (no extra hardware) ----
+   In simulation mode (ERG off / free ride) the trainer feels a gradient plus rolling and air resistance.
+   A virtual gear r changes what your pedalling speed means: virtual speed = r × trainer speed. To make the
+   trainer resist exactly as that gear would, gradient and rolling resistance are multiplied by r and air
+   resistance by r³. 24 gears, ~5 % apart, gear 13 ≈ your real gear. */
+const GEARS=Array.from({length:24},(_,i)=>+(0.55*Math.pow(1.7/0.55,i/23)).toFixed(3));
+const gearR=()=>GEARS[Math.max(0,Math.min(23,(ride&&ride.gear||13)-1))];
+function sendSim(grade,r=1){const g=Math.max(-32768,Math.min(32767,Math.round(grade*r*100))),crr=Math.min(255,Math.round(40*r)),cw=Math.min(255,Math.round(51*r*r*r));
+  BT.lastMode='sim';BT.lastGrade=grade;BT.lastR=r;return cpWrite([0x11,0,0,g&255,(g>>8)&255,crr,cw])}
+/* on a GPX route with ERG off, the gradient follows the route (your ± is added on top) */
+function simGrade(){const C=ride.course;let g=ride.grade;if(C&&C.real&&ride.ergOff){try{const{i}=coursePos();const r=C.rg[i];if(r&&r[1]>r[0])g=Math.round((r[2]*100+ride.grade)*10)/10}catch(e){}}return g}
 function controlTick(){
   if(!BT.connected||!ride||!ride.started)return;
   if(ride.done){if(BT.lastMode!=='sim'||BT.lastGrade!==0)sendSim(0);return}
   const tg=rideTarget();if(!tg)return;
-  if(tg.free){if(BT.lastMode!=='sim'||BT.lastGrade!==ride.grade)sendSim(ride.grade)}
+  if(tg.free){const gr=simGrade(),r=gearR();if(BT.lastMode!=='sim'||BT.lastGrade!==gr||BT.lastR!==r)sendSim(gr,r)}
   else{updatePmFactor();const w=Math.round(ergTarget(tg.w));if(BT.lastMode!=='erg'||BT.lastW!==w)sendErg(w)}
 }
 setInterval(controlTick,1000);
@@ -1412,7 +1443,7 @@ function drawRouteMap(cv,route,d){
 function startRideView(){
   const w=WORKOUTS.find(x=>x.id===ui.wid),c=choice(w);const segs=buildW(w,c.n,c.oi);
   ride={course:undefined,w,wname:wName(w,c.n,c.oi),simPM:!BT.connected&&ui.sim&&ui.simPM,segs,total:total(segs),t:0,lastSec:0,running:false,started:false,autoPaused:false,zeroFor:0,done:false,
-    intensity:100,offs:[],grade:0,ergOff:false,samples:[],startTs:null,sim:!BT.connected&&ui.sim,lastNow:performance.now(),lastBeep:-1};
+    intensity:100,offs:[],grade:0,gear:settings.gear||13,ergOff:!!w.startFree,samples:[],startTs:null,sim:!BT.connected&&ui.sim,lastNow:performance.now(),lastBeep:-1};
   ui.view='ride';ui.zoom=false;render();
 }
 function rideTarget(){
@@ -1445,7 +1476,7 @@ function saveActive(){
   if(!ride||!ride.started||ride.done)return;
   const S=ride.samples,col=k=>S.map(x=>x[k]);
   const st={v:1,wid:ui.wid,wname:ride.wname,wtest:!!ride.w.test,segs:ride.segs,total:ride.total,t:ride.t,lastSec:ride.lastSec,
-    intensity:ride.intensity,offs:ride.offs,grade:ride.grade,ergOff:ride.ergOff,startTs:ride.startTs,sim:ride.sim,savedAt:Date.now(),
+    intensity:ride.intensity,offs:ride.offs,grade:ride.grade,gear:ride.gear,ergOff:ride.ergOff,startTs:ride.startTs,sim:ride.sim,savedAt:Date.now(),
     s:{t:col('t'),ts:col('ts'),tgt:col('tgt'),pw:col('pw'),cad:col('cad'),hr:col('hr'),spd:col('spd')}};
   try{localStorage.setItem(ACTIVE_KEY,JSON.stringify(st))}catch(e){}
 }
@@ -1459,7 +1490,7 @@ function rideFromActive(a){
   for(let i=0;i<n;i++)samples.push({t:a.s.t?a.s.t[i]:i+1,ts:a.s.ts[i],tgt:a.s.tgt[i],pw:a.s.pw[i],cad:a.s.cad[i],hr:a.s.hr[i],spd:a.s.spd[i]});
   const w=WORKOUTS.find(x=>x.id===a.wid)||{id:a.wid,name:a.wname,test:a.wtest,lens:[]};
   return{w,wname:a.wname,segs:a.segs,total:a.total,t:a.t,lastSec:a.lastSec,running:false,started:true,autoPaused:false,zeroFor:0,done:false,
-    intensity:a.intensity,offs:a.offs||(a.offIdx>=0&&a.offW?[[a.offIdx,a.offW]]:[]),grade:a.grade,ergOff:a.ergOff,samples,startTs:a.startTs,sim:a.sim,lastNow:performance.now(),lastBeep:-1,resumed:true};
+    intensity:a.intensity,offs:a.offs||(a.offIdx>=0&&a.offW?[[a.offIdx,a.offW]]:[]),grade:a.grade,gear:a.gear||13,ergOff:a.ergOff,samples,startTs:a.startTs,sim:a.sim,lastNow:performance.now(),lastBeep:-1,resumed:true};
 }
 function resumeCard(){
   const a=ui.resume;if(!a)return'';
@@ -1513,7 +1544,7 @@ function updateRideUI(force){
   if(tg){
     const z=zones()[zoneIdx(tg.w)];
     $('#mTgt').textContent=tg.free?'FREE':tg.w;$('#mTgt').style.color=tg.free?'#c084fc':z.c;
-    $('#mTgtSub').textContent=tg.free?(ride.ergOff?`ERG off · ${ride.grade}% grade`:'Sprint – go all out!'):`${Math.round(tg.w/f*100)}% FTP · ${z.n} ${z.name}`;
+    $('#mTgtSub').textContent=tg.free?(ride.ergOff?`ERG off · ${simGrade()}% grade · gear ${ride.gear}`:(tg.g.label==='Free ride'?`Free ride · ${simGrade()}% · gear ${ride.gear}`:'Sprint – go all out!')):`${Math.round(tg.w/f*100)}% FTP · ${z.n} ${z.name}`;
     $('#mInt').textContent=fmt(tg.left);$('#mIntName').textContent=tg.g.label;
     const n=ride.segs[tg.i+1];
     if(n){const nw=Math.round(rideTgtFn(n,0,tg.i+1));$('#mNext').textContent=n.free?'FREE':nw;$('#mNext').style.color=n.free?'#c084fc':zColor(nw);$('#mNextSub').textContent=`${n.label} · ${fmt(n.d)}${settings.cadence?' · '+cadTxt(cadOf(n,nw)):''}`}
@@ -1530,12 +1561,17 @@ function updateRideUI(force){
    $('#mCadSub').textContent=sub}
   const hr=curHr();$('#mHr').textContent=hr||'—';
   $('#mHrSub').textContent=hr&&+profile.maxHr?(()=>{const r=hr/profile.maxHr,z=HRZ.find(z=>r<z.hi)||HRZ[4];return`${Math.round(r*100)}% max · ${z.n}`})():'';
-  {const o=tg?offAt(tg.i):0;$('#offV').textContent=(o>=0?'+':'')+o+' W'}
-  $('#intV').textContent=ride.intensity+'%';
-  $('#modeBtn').textContent=ride.ergOff?'ERG: OFF':'ERG: ON';$('#modeBtn').className=ride.ergOff?'':'sel';
-  $('#gradeV').textContent=ride.grade+'%';
+  {const o=tg?offAt(tg.i):0,pct=ui.adjUnit==='pct',st=pct?[-5,-1,1,5]:[-10,-5,5,10];
+   st.forEach((v,k)=>{const b=$('#adj'+k);if(b)b.textContent=(v>0?'+':'−')+Math.abs(v)});
+   const w=(o>=0?'+':'')+o+' W',p=ride.intensity+'%';
+   $('#adjV').innerHTML=pct?`${p}${o?`<small>${w}</small>`:''}`:`${w}${ride.intensity!==100?`<small>${p}</small>`:''}`;
+   $('#uW').className=pct?'':'sel';$('#uP').className=pct?'sel':''}
+  $('#modeBtn').innerHTML=`<b>ERG</b><small>${ride.ergOff?'OFF':'ON'}</small>`;$('#modeBtn').className=ride.ergOff?'':'sel';
+  $('#gradeV').textContent=(ride.course&&ride.course.real&&ride.ergOff?'route '+(ride.grade>=0?'+':''):'')+ride.grade+'%';
+  document.body.classList.toggle('shiftmode',!!(tg&&tg.free));
+  {const gv=$('#gearV');if(gv){gv.textContent=ride.gear;const on=!!(tg&&tg.free);$('#gearCtl').classList.toggle('dim',!on);$('#gearHint').textContent=on?'×'+gearR().toFixed(2)+' · swipe ↑↓':'ERG off only'}}
   $('#gradeRow').style.opacity=(tg&&tg.free)?1:.35;
-  const pb=$('#pauseBtn');pb.textContent=!ride.started?'▶ Start':ride.running?'❚❚ Pause':'▶ Resume';pb.className=!ride.started||!ride.running?'go':'hold';
+  const pb=$('#pauseBtn');pb.innerHTML=!ride.started?'<b>▶</b><small>Start</small>':ride.running?'<b>❚❚</b><small>Pause</small>':'<b>▶</b><small>Resume</small>';pb.className=!ride.started||!ride.running?'go':'hold';
   const bn=$('#banner');
   let msg='',col='';
   if(ride.started&&!ride.running&&ride.resumed){msg=BT.connected||ride.sim?`Resumed at ${fmt(ride.t)} – press Resume (or Space) when you’re pedalling`:`Resumed at ${fmt(ride.t)} – connect your trainer (top right), then press Resume`;col='#1d2a44'}
@@ -1627,7 +1663,10 @@ function rideAct(a,v){
   const tg=rideTarget();
   if(a==='off'&&tg){const l=ride.offs.at(-1);if(l&&l[0]===tg.i)l[1]+=+v;else ride.offs.push([tg.i,+v])}
   if(a==='int')ride.intensity=Math.max(50,Math.min(150,ride.intensity+ +v));
+  if(a==='unit'){ui.adjUnit=v;store.set('adjUnit',v)}
+  if(a==='adj'){const pct=ui.adjUnit==='pct',k=+v,st=pct?{'-2':-5,'-1':-1,'1':1,'2':5}:{'-2':-10,'-1':-5,'1':5,'2':10};return rideAct(pct?'int':'off',String(st[k]))}
   if(a==='grade')ride.grade=Math.max(-5,Math.min(15,ride.grade+ +v));
+  if(a==='gear'){const g=Math.max(1,Math.min(24,(ride.gear||13)+ +v));if(g!==ride.gear){ride.gear=g;settings.gear=g;store.set('settings',settings);if(settings.beeps)beep(+v>0?1200:900,.04);gearFlash(+v>0);try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}const gv=$('#gearV');if(gv){gv.classList.remove('bump');void gv.offsetWidth;gv.classList.add('bump')}}}
   if(a==='mode')ride.ergOff=!ride.ergOff;
   if(a==='pause')togglePause();
   if(a==='skip'&&tg){ride.t=tg.g.s+tg.g.d+.001;ride.lastSec=Math.floor(ride.t);if(ride.t>=ride.total){finishRide();return}}
@@ -1659,9 +1698,25 @@ document.addEventListener('keydown',e=>{
 function rideKeys(e){
   if(ui.view!=='ride'||!ride||e.target.tagName==='INPUT')return;
   if(e.key==='t'||e.key==='T'){e.preventDefault();toggleTV();return}
-  const k={' ':['pause'],ArrowUp:['int',1],ArrowDown:['int',-1],ArrowRight:['off',5],ArrowLeft:['off',-5]}[e.key];
+  const fr=(()=>{try{const t=rideTarget();return!!(t&&t.free)}catch(_){return false}})();
+  const k={' ':['pause'],ArrowUp:fr?['gear',1]:['int',1],ArrowDown:fr?['gear',-1]:['int',-1],ArrowRight:['off',5],ArrowLeft:['off',-5],']':['gear',1],'[':['gear',-1],'+':['gear',1],'=':['gear',1],'-':['gear',-1],PageUp:['gear',1],PageDown:['gear',-1]}[e.key];
   if(k){e.preventDefault();rideAct(k[0],k[1])}
 }
+
+/* ---- shift by gesture (only when ERG is off): swipe up = heavier, down = lighter, on the big numbers or the chart.
+   Touch: one swipe of ~60 px per gear (max 3). Trackpad: two-finger scroll, one gear per swipe. ---- */
+const shiftable=()=>{if(ui.view!=='ride'||!ride)return false;try{const t=rideTarget();return!!(t&&t.free)}catch(e){return false}};
+const inShiftZone=el=>!!(el&&el.closest&&el.closest('.metrics,#rideCv,.crs,#gearFlash'));
+function gearFlash(up){const f=$('#gearFlash');if(!f)return;f.innerHTML=`<span>${up?'▲':'▼'}</span><b>${ride.gear}</b><small>${up?'heavier':'lighter'}</small>`;f.classList.remove('show');void f.offsetWidth;f.classList.add('show')}
+let swp=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!shiftable()||!inShiftZone(e.target))return;swp={x:e.clientX,y:e.clientY,id:e.pointerId,done:0}},{passive:true});
+document.addEventListener('pointermove',e=>{if(!swp||e.pointerId!==swp.id)return;const dy=swp.y-e.clientY,dx=e.clientX-swp.x;if(Math.abs(dy)<Math.abs(dx)*1.2)return;
+  const want=Math.max(-3,Math.min(3,Math.trunc(dy/60)));while(swp.done<want){swp.done++;rideAct('gear','1')}while(swp.done>want){swp.done--;rideAct('gear','-1')}},{passive:true});
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(swp&&e.pointerId===swp.id)swp=null},{passive:true}));
+let wAcc=0,wLast=0,wLock=false;
+document.addEventListener('wheel',e=>{if(e.ctrlKey||!shiftable()||!inShiftZone(e.target))return;e.preventDefault();const now=performance.now();
+  if(now-wLast>220){wAcc=0;wLock=false}wLast=now;if(wLock)return;            /* one gear per swipe – the trackpad's momentum is ignored */
+  wAcc+=e.deltaMode===1?e.deltaY*30:e.deltaY;if(Math.abs(wAcc)>=70){rideAct('gear',wAcc>0?'1':'-1');wAcc=0;wLock=true}},{passive:false});
 function toggleTV(on){
   const want=on==null?!document.body.classList.contains('tv'):on;
   document.body.classList.toggle('tv',want);document.body.classList.remove('tvctl');
@@ -2001,7 +2056,7 @@ function ridesCSV(){const D=[5,60,300,1200],h=['date','session','duration_s','av
   const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
   return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};return[r.date,r.name,r.dur,r.avg,r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,r.ftp,...D.map(x=>b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
 /* ---------- dashboard ---------- */
-const CHANGES=[['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+const CHANGES=[['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
   ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
   ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
   ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
@@ -2134,6 +2189,7 @@ function viewRide(){
   const n=ride.wname;if(ride.course===undefined)ride.course=courseFor(ride.w||WORKOUTS.find(x=>x.id===ui.wid),ride.segs);
   return`<div class="ride">
   <div class="rtop"><button class="danger" data-ract="end">✕ End</button><div class="rname">${n}${ride.sim?' <span class="tag">simulated</span>':''}</div><div id="rClock"></div>${miniOK()?`<button id="miniBtn" class="${mini?'sel':''}" data-ract="mini" title="A small always-on-top window to keep over a race stream">⧉ Mini window</button>`:''}${ride.course?`<button class="${settings.course?'sel':''}" data-ract="course" title="Show where you are on the climb or course">⛰ Profile</button>`:''}${ride.course&&ride.course.real&&hasMap(ride.w)?`<button class="${settings.routeMap?'sel':''}" data-ract="routemap" title="Route outline with your position">🗺 Map</button>`:''}<button data-ract="tv" title="Full screen with big numbers – for a TV or across the room (key: T)">📺 TV mode</button><button class="tvexit" data-ract="tv">✕ Exit TV mode</button></div>
+  <div id="gearFlash" aria-live="polite"></div>
   <div class="metrics">
     <div class="m big"><label>Target</label><b id="mTgt">—</b><span id="mTgtSub"></span></div>
     <div class="m big"><label id="pwLab">Power 3 s</label><b id="mPw">—</b><span id="mPwSub"></span></div>
@@ -2147,13 +2203,13 @@ function viewRide(){
     return`<div class="crs${mp?' withmap':''}"><div id="crsTxt" class="crsTxt"></div><div class="crsRow">${pf?'<div class="chartwrap" style="flex:1;min-width:0"><canvas id="crsCv"></canvas></div>':''}${mp?`<canvas id="mapCv" class="mapCv" style="${pf?'':'flex:1'}"></canvas>`:''}</div></div>`})()}
   <div class="chartwrap"><canvas id="rideCv" style="height:min(34vh,300px)"></canvas><div class="tip"></div><button class="zoomBtn" data-ract="zoom">Full / 10 min</button></div>
   <div class="controls">
-    <div class="ctl"><label>Watts – rest of workout</label><div class="row"><button class="minus" data-ract="off" data-v="-10">−10</button><button class="minus" data-ract="off" data-v="-5">−5</button><span class="val" id="offV"></span><button class="plus" data-ract="off" data-v="5">+5</button><button class="plus" data-ract="off" data-v="10">+10</button></div></div>
-    <div class="ctl"><label>Intensity – rest of workout</label><div class="row"><button class="minus" data-ract="int" data-v="-5">−5</button><button class="minus" data-ract="int" data-v="-1">−1</button><span class="val" id="intV"></span><button class="plus" data-ract="int" data-v="1">+1</button><button class="plus" data-ract="int" data-v="5">+5</button></div></div>
-    <div class="ctl"><label>Mode / grade when free</label><div class="row"><button data-ract="mode" id="modeBtn">ERG</button><span class="row" id="gradeRow" style="flex:1;flex-wrap:nowrap"><button class="minus" data-ract="grade" data-v="-1">−</button><span class="val" id="gradeV"></span><button class="plus" data-ract="grade" data-v="1">+</button></span></div></div>
-    <div class="ctl"><label>Workout</label><div class="row"><button data-ract="pause" id="pauseBtn">Start</button><button data-ract="extend">+30 s</button><button data-ract="skip">Skip ▸▸</button></div></div>
+    <div class="ctl" id="adjCtl"><label><span>Adjust – rest of workout</span><span class="unitsw" role="group" aria-label="Adjust in"><button data-ract="unit" data-v="w" id="uW">W</button><button data-ract="unit" data-v="pct" id="uP">%</button></span></label><div class="row"><button class="minus" data-ract="adj" data-v="-2" id="adj0"></button><button class="minus" data-ract="adj" data-v="-1" id="adj1"></button><span class="val" id="adjV"></span><button class="plus" data-ract="adj" data-v="1" id="adj2"></button><button class="plus" data-ract="adj" data-v="2" id="adj3"></button></div></div>
+    <div class="ctl" id="gearCtl"><label><span>Virtual gear</span><span class="small muted" id="gearHint"></span></label><div class="row" style="flex-wrap:nowrap"><button class="minus big" data-ract="gear" data-v="-1" title="Easier ( [ , − , Page Down )">−</button><span class="val gearval" id="gearV">13</span><button class="plus big" data-ract="gear" data-v="1" title="Harder ( ] , + , Page Up )">+</button></div></div>
+    <div class="ctl"><label><span>Mode · grade</span></label><div class="row"><button data-ract="mode" id="modeBtn">ERG</button><span class="row" id="gradeRow" style="flex:1;flex-wrap:nowrap"><button class="minus" data-ract="grade" data-v="-1">−</button><span class="val" id="gradeV"></span><button class="plus" data-ract="grade" data-v="1">+</button></span></div></div>
+    <div class="ctl"><label>Workout</label><div class="row"><button data-ract="pause" id="pauseBtn">Start</button><button data-ract="extend"><b>+30</b><small>sec</small></button><button data-ract="skip"><b>▸▸</b><small>Skip</small></button></div></div>
   </div>
-  <div class="keys">Keyboard: Space start/pause · ↑/↓ intensity ±1% · ←/→ ±5 W · T TV mode</div>
-  <div class="tvhint">Tap the screen for controls · Space pause · ↑/↓ intensity · ←/→ ±5 W · T or Esc to exit</div>
+  <div class="keys">Keyboard: Space start/pause · ↑/↓ intensity ±1% (gears when ERG is off) · ←/→ ±5 W · ] [ or Page Up/Down gears · swipe up/down to shift · T TV mode</div>
+  <div class="tvhint">Tap the screen for controls · Space pause · ↑/↓ intensity or gears · ←/→ ±5 W · T or Esc to exit</div>
   </div>`;
 }
 function viewProfile(){
@@ -2433,7 +2489,7 @@ function viewAbout(){
    <li>The feedback form below is sent via Formspree only when you press Send.</li></ul></div>
   <div class="panel"><h3>What’s in it</h3>
    <details open><summary>Riding</summary><ul>
-    <li><b>ERG mode</b> for Bluetooth FTMS smart trainers (e.g. Wahoo KICKR), with adjustments while you ride: ±5/10 W or ±1/5 % for the rest of the workout, pause, skip, +30 s, or ERG off with a grade.</li>
+    <li><b>ERG mode</b> for Bluetooth FTMS smart trainers (e.g. Wahoo KICKR), with adjustments while you ride (one Adjust panel – switch between watts and %): ±5/10 W or ±1/5 % for the rest of the workout, pause, skip, +30 s, or ERG off with a grade.</li>
     <li><b>Power meter &amp; power match</b>: connect pedals or a crank and ERG follows <i>their</i> numbers, so indoor and outdoor data match. Falls back to the trainer’s power if the meter drops out.</li>
     <li><b>Heart-rate strap</b>, with heart-rate zones when you enter your max heart rate.</li>
     <li><b>Cadence advice</b> per interval, shown live (green when you’re in range).</li>
@@ -2447,6 +2503,7 @@ function viewAbout(){
     <li>Everything is generated from <b>your numbers</b>: FTP, 10-second, 2-minute and 6-minute power, endurance zone, max heart rate.</li>
     <li><b>Duration slider</b> – longer simply adds more of the same intervals.</li>
     <li><b>Training</b> in five sections, each with 7–15 sessions (52 in all): <b>Recovery</b>, <b>Endurance (Z2)</b>, <b>Aerobic</b> (12–20 minute efforts just above Z2, plus sweet spot, threshold and four kinds of over-unders), <b>6- & 2-minute blocks</b> (even, hard start, hard finish, both, progressive, easing off) and <b>Sprints</b> (20 s to 1 min, ladders, pyramid, lead-outs, standing starts). Short efforts are set from your own power curve. Plus a ramp test that suggests your FTP.</li>
+    <li><b>Virtual shifting</b> – no Zwift hardware needed: with ERG off (or in the <i>Free ride</i> session) you have 24 virtual gears. Shift by <b>swiping up or down</b> on the big numbers or the chart (iPad, or two fingers on a trackpad), with the on-screen buttons, the keyboard (<i>] [</i>, <i>+ −</i>, Page Up/Down, or ↑/↓ when ERG is off) or a cheap Bluetooth clicker or page-turner. The trainer resists exactly as that gear would – ideal for a single-speed bike. On a GPX route with ERG off the gradient follows the route.</li>
     <li><b>Sections open and close</b> under Workouts: your own sessions always stay open, and one other section at a time.</li>
     <li><b>Watch along</b>: eight Z2 sessions to ride while a race is on TV.</li>
     <li><b>Iconic races</b> (Strade Bianchi, Milano–Sanremo, Flanders, Roubaix, Amstel, Flèche, Liège, Il Lombardia) and <b>famous climbs</b> (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet).</li>

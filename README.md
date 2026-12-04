@@ -22,6 +22,7 @@ For riders who don’t need virtual worlds, avatars or entertainment – just st
 - Duration slider – longer means more of the same intervals
 - **Session builder**: add increasing / flat / decreasing blocks per zone, select one or a group to move, duplicate or delete, edit single blocks (shape, zone, duration, exact % FTP), undo; or start from a copy of any built-in session
 - **Training** in five sections – Recovery, Endurance (Z2), Aerobic, 6- & 2-minute blocks, Sprints – 52 sessions plus a ramp test, short efforts set from your own power curve; **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
+- **Virtual shifting** without extra hardware: 24 gears when ERG is off or in *Free ride* – swipe up/down (touch screen or trackpad), on screen, keyboard (`]` `[`, `+` `−`, Page Up/Down) or a Bluetooth clicker; gradient, rolling and air resistance are scaled like a real gear (FTMS simulation mode). GPX routes with ERG off follow the real gradient
 - Countdown beeps (volume: whisper, talk or shout) and optional voice cues (female or male voice)
 - TV mode (full screen, big numbers) and offline use – the hosted version caches itself via `sw.js`
 - Cadence advice per interval, interactive zone graphs with colour-blind-friendly patterns, day/night mode, 4 colour themes
