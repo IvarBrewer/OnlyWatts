@@ -93,7 +93,7 @@ body.tv main{max-width:none;padding:2vh 2.5vw}
 body.tv .ride{gap:1.6vh;min-height:96vh}
 body.tv .rtop button:not(.tvexit){display:none}
 body.tv .rtop .rname{font-size:max(15px,1.8vw)}
-body.tv #rClock{font-size:max(15px,1.8vw)}
+body.tv .seg.big{height:max(28px,3vw)}body.tv .seg.sm{height:max(17px,1.8vw)}
 body.tv .metrics{grid-template-columns:repeat(3,1fr);gap:1.2vw}
 body.tv .m{padding:1.2vh 1.4vw;border-radius:1.2vw}
 body.tv .m label{font-size:max(12px,1.4vw)}
@@ -181,7 +181,13 @@ body.dragging .blk.sel{opacity:.35}
 .ride{display:flex;flex-direction:column;gap:10px}
 .rtop{display:flex;align-items:center;gap:12px}
 .rtop .rname{font-weight:700;font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#rClock{font-variant-numeric:tabular-nums;color:var(--muted)}
+.lcd{flex:none;display:flex;align-items:center;padding:6px 12px;border-radius:8px;--lcd-bg:#c3c9ae;--lcd-ink:#1c2117;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--lcd-bg) 88%,#000),var(--lcd-bg) 30%);border:1px solid color-mix(in srgb,var(--lcd-bg) 55%,#000);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.3),0 0 0 3px color-mix(in srgb,var(--panel) 70%,#888),0 0 0 4px var(--line)}
+html:not([data-mode=light]) .lcd{--lcd-bg:#1d2419;--lcd-ink:#b9d39a}
+#rClock{display:flex;align-items:flex-end;gap:7px;color:var(--lcd-ink);line-height:1}
+#rClock i{font:600 15px/1 ui-monospace,Menlo,monospace;color:var(--lcd-ink);opacity:.55;font-style:normal;padding-bottom:1px}
+.seg{display:block;fill:currentColor}.seg .off{opacity:.09}.seg.big{height:28px}.seg.sm{height:17px;opacity:.85}
 /* ================= Liquid sweat surfaces (optional, Appearance → Surface) =================
    Texture lives on a ::before layer *behind* the content (isolation + z-index:-1), so text,
    numbers, buttons and zone patterns are never filtered, blurred or overlaid. No backdrop-filter,
@@ -251,6 +257,8 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 #gearFlash.show{animation:gf .9s ease-out}@keyframes gf{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}70%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#gearFlash.show{animation:gfr .9s}@keyframes gfr{0%,80%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0}}}
 @media (pointer:coarse){#gearCtl button.big{min-height:76px;min-width:92px;font-size:32px}#gearCtl .gearval{font-size:40px}}
+.batwarn{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px;padding:9px 14px;border-radius:12px;font-size:14px;background:color-mix(in srgb,#eab308 18%,var(--panel));border:1px solid color-mix(in srgb,#eab308 55%,var(--line))}
+.batwarn.urgent{background:color-mix(in srgb,#ef4444 20%,var(--panel));border-color:color-mix(in srgb,#ef4444 60%,var(--line))}.batwarn[hidden]{display:none}
 .wbadge{width:42px;height:42px;flex:none;display:block}.wbadge text{fill:#fff;font-weight:900;font-size:22px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;paint-order:stroke;stroke:rgba(0,0,0,.28);stroke-width:2px}
 .wsec-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(var(--ink),.08);flex:none}
 .wsec-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.wsec-t b{font-size:17px}
@@ -286,7 +294,10 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 a{color:var(--accent)}
 .ctl .val{min-width:70px;font-size:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .zoomBtn{position:absolute;right:8px;top:8px;padding:4px 10px;font-size:12px;opacity:.85}
-.keys{font-size:12px;color:var(--muted);text-align:center}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+.keys>span{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text);opacity:.85;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:4px 10px 4px 6px}
+.keys kbd{font:600 12px ui-monospace,'SF Mono',Menlo,monospace;min-width:22px;text-align:center;padding:2px 6px;border-radius:6px;border:1px solid var(--line);border-bottom-width:2px;background:rgba(var(--ink),.06);color:var(--text)}
+.keys kbd+kbd{margin-left:-2px}
 @media (max-width:900px){.metrics{grid-template-columns:repeat(3,1fr)}.controls{grid-template-columns:repeat(2,1fr)}.m.big b{font-size:36px}}
 .menubtn{display:none}
 body.inride nav,body.inride .menubtn{display:none!important}
@@ -301,7 +312,7 @@ body.inride nav,body.inride .menubtn{display:none!important}
  .chips{gap:4px;margin-left:auto;flex-wrap:nowrap}
  .chip{padding:7px 9px;font-size:12px;white-space:nowrap}
 }
-@media (max-width:520px){.controls{grid-template-columns:1fr}main{padding:10px}.m b{font-size:24px}.m.big b{font-size:30px}header{gap:6px}.logo{display:none}.keys{display:none}}
+@media (max-width:520px){.rtop{flex-wrap:wrap;gap:8px}.rtop .rname{order:9;flex-basis:100%}.seg.big{height:24px}.controls{grid-template-columns:1fr}main{padding:10px}.m b{font-size:24px}.m.big b{font-size:30px}header{gap:6px}.logo{display:none}.keys{display:none}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:20;max-width:90vw}
 </style>
 </head>
@@ -351,7 +362,7 @@ const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:fal
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.35',
+  version:'0.36',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -1540,7 +1551,7 @@ function updateRideUI(force){
   if(ride.course===undefined)ride.course=courseFor(ride.w||WORKOUTS.find(x=>x.id===ui.wid),ride.segs);
   const tg=rideTarget(),f=F();sweatTick(tg);
   if(tg&&settings.surface==='rivulets'&&ride._swI!==tg.i){if(ride._swI!=null){const m=$('#mInt');const c=m&&m.parentElement;if(c){c.classList.remove('drip');void c.offsetWidth;c.classList.add('drip')}}ride._swI=tg.i}
-  $('#rClock').textContent=`${fmt(ride.t)} / ${fmt(ride.total)}`;
+  {const a=fmt(ride.t),z=fmt(ride.total),k=a+'|'+z,el=$('#rClock');if(el.dataset.k!==k){el.dataset.k=k;el.setAttribute('aria-label',`Elapsed ${a} of ${z}`);el.innerHTML=seg7(a,'big')+'<i>/</i>'+seg7(z,'sm')}}
   if(tg){
     const z=zones()[zoneIdx(tg.w)];
     $('#mTgt').textContent=tg.free?'FREE':tg.w;$('#mTgt').style.color=tg.free?'#c084fc':z.c;
@@ -1568,7 +1579,7 @@ function updateRideUI(force){
    $('#uW').className=pct?'':'sel';$('#uP').className=pct?'sel':''}
   $('#modeBtn').innerHTML=`<b>ERG</b><small>${ride.ergOff?'OFF':'ON'}</small>`;$('#modeBtn').className=ride.ergOff?'':'sel';
   $('#gradeV').textContent=(ride.course&&ride.course.real&&ride.ergOff?'route '+(ride.grade>=0?'+':''):'')+ride.grade+'%';
-  document.body.classList.toggle('shiftmode',!!(tg&&tg.free));
+  document.body.classList.toggle('shiftmode',!!(tg&&tg.free));if(force)batCheck();
   {const gv=$('#gearV');if(gv){gv.textContent=ride.gear;const on=!!(tg&&tg.free);$('#gearCtl').classList.toggle('dim',!on);$('#gearHint').textContent=on?'×'+gearR().toFixed(2)+' · swipe ↑↓':'ERG off only'}}
   $('#gradeRow').style.opacity=(tg&&tg.free)?1:.35;
   const pb=$('#pauseBtn');pb.innerHTML=!ride.started?'<b>▶</b><small>Start</small>':ride.running?'<b>❚❚</b><small>Pause</small>':'<b>▶</b><small>Resume</small>';pb.className=!ride.started||!ride.running?'go':'hold';
@@ -1717,6 +1728,21 @@ let wAcc=0,wLast=0,wLock=false;
 document.addEventListener('wheel',e=>{if(e.ctrlKey||!shiftable()||!inShiftZone(e.target))return;e.preventDefault();const now=performance.now();
   if(now-wLast>220){wAcc=0;wLock=false}wLast=now;if(wLock)return;            /* one gear per swipe – the trackpad's momentum is ignored */
   wAcc+=e.deltaMode===1?e.deltaY*30:e.deltaY;if(Math.abs(wAcc)>=70){rideAct('gear',wAcc>0?'1':'-1');wAcc=0;wLock=true}},{passive:false});
+/* ---- low battery warning: laptops/tablets on battery get a heads-up at 20 %, 10 % and 5 % (Chrome/Edge; Safari doesn't share battery info) ---- */
+let BAT=null,batStage=0;
+if(navigator.getBattery)navigator.getBattery().then(b=>{BAT=b;['levelchange','chargingchange'].forEach(ev=>b.addEventListener(ev,batCheck));batCheck()}).catch(()=>{});
+function batCheck(){if(!BAT)return;const lvl=Math.round(BAT.level*100),stage=BAT.charging?0:lvl<=5?3:lvl<=10?2:lvl<=20?1:0,el=$('#batWarn');
+  if(el){el.hidden=!stage;if(stage)el.innerHTML=`<b>🔋 Battery ${lvl}%</b><span>${stage===3?'almost empty – plug in now.':'plug in your charger.'} Your ride is saved every 10 seconds, so you can resume if the computer switches off.</span>`;el.className='batwarn'+(stage>=2?' urgent':'')}
+  if(stage>batStage&&ride&&ride.started){saveActive();toast(`Battery ${lvl}% – plug in your charger`);beep(660,.18,stage>=2);if(stage>=2)setTimeout(()=>beep(520,.25,true),260)}
+  batStage=stage}
+/* ---- seven-segment LCD digits (Seiko / calculator style), unlit segments stay faintly visible ---- */
+const SEG7={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg'};
+function seg7(str,cls){const T=2.1,hz=(x0,x1,y)=>`${x0},${y} ${x0+T/2},${y-T/2} ${x1-T/2},${y-T/2} ${x1},${y} ${x1-T/2},${y+T/2} ${x0+T/2},${y+T/2}`,
+  vt=(x,y0,y1)=>`${x},${y0} ${x+T/2},${y0+T/2} ${x+T/2},${y1-T/2} ${x},${y1} ${x-T/2},${y1-T/2} ${x-T/2},${y0+T/2}`,
+  P={a:hz(1.6,8.4,1.2),g:hz(1.6,8.4,9),d:hz(1.6,8.4,16.8),f:vt(1.2,1.6,8.6),b:vt(8.8,1.6,8.6),e:vt(1.2,9.4,16.4),c:vt(8.8,9.4,16.4)};
+  let x=1,out='';for(const ch of str){if(ch===':'){out+=`<g class="on"><rect x="${x+.4}" y="5" width="2" height="2" rx=".4"/><rect x="${x+.4}" y="11" width="2" height="2" rx=".4"/></g>`;x+=4;continue}
+    const on=SEG7[ch]||'';out+=`<g transform="translate(${x} 0)">`+Object.keys(P).map(k=>`<polygon class="${on.includes(k)?'on':'off'}" points="${P[k]}"/>`).join('')+'</g>';x+=12}
+  return `<svg class="seg ${cls}" viewBox="-1 -0.5 ${x+1} 19" aria-hidden="true"><g transform="skewX(-6) translate(1.5 0)">${out}</g></svg>`}
 function toggleTV(on){
   const want=on==null?!document.body.classList.contains('tv'):on;
   document.body.classList.toggle('tv',want);document.body.classList.remove('tvctl');
@@ -2056,7 +2082,7 @@ function ridesCSV(){const D=[5,60,300,1200],h=['date','session','duration_s','av
   const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
   return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};return[r.date,r.name,r.dur,r.avg,r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,r.ftp,...D.map(x=>b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
 /* ---------- dashboard ---------- */
-const CHANGES=[['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+const CHANGES=[['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
   ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
   ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
   ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
@@ -2188,8 +2214,8 @@ function viewPreview(){
 function viewRide(){
   const n=ride.wname;if(ride.course===undefined)ride.course=courseFor(ride.w||WORKOUTS.find(x=>x.id===ui.wid),ride.segs);
   return`<div class="ride">
-  <div class="rtop"><button class="danger" data-ract="end">✕ End</button><div class="rname">${n}${ride.sim?' <span class="tag">simulated</span>':''}</div><div id="rClock"></div>${miniOK()?`<button id="miniBtn" class="${mini?'sel':''}" data-ract="mini" title="A small always-on-top window to keep over a race stream">⧉ Mini window</button>`:''}${ride.course?`<button class="${settings.course?'sel':''}" data-ract="course" title="Show where you are on the climb or course">⛰ Profile</button>`:''}${ride.course&&ride.course.real&&hasMap(ride.w)?`<button class="${settings.routeMap?'sel':''}" data-ract="routemap" title="Route outline with your position">🗺 Map</button>`:''}<button data-ract="tv" title="Full screen with big numbers – for a TV or across the room (key: T)">📺 TV mode</button><button class="tvexit" data-ract="tv">✕ Exit TV mode</button></div>
-  <div id="gearFlash" aria-live="polite"></div>
+  <div class="rtop"><button class="danger" data-ract="end">✕ End</button><div class="rname">${n}${ride.sim?' <span class="tag">simulated</span>':''}</div><div class="lcd" title="Elapsed / total"><span id="rClock"></span></div>${miniOK()?`<button id="miniBtn" class="${mini?'sel':''}" data-ract="mini" title="A small always-on-top window to keep over a race stream">⧉ Mini window</button>`:''}${ride.course?`<button class="${settings.course?'sel':''}" data-ract="course" title="Show where you are on the climb or course">⛰ Profile</button>`:''}${ride.course&&ride.course.real&&hasMap(ride.w)?`<button class="${settings.routeMap?'sel':''}" data-ract="routemap" title="Route outline with your position">🗺 Map</button>`:''}<button data-ract="tv" title="Full screen with big numbers – for a TV or across the room (key: T)">📺 TV mode</button><button class="tvexit" data-ract="tv">✕ Exit TV mode</button></div>
+  <div id="gearFlash" aria-live="polite"></div><div id="batWarn" class="batwarn" hidden role="status"></div>
   <div class="metrics">
     <div class="m big"><label>Target</label><b id="mTgt">—</b><span id="mTgtSub"></span></div>
     <div class="m big"><label id="pwLab">Power 3 s</label><b id="mPw">—</b><span id="mPwSub"></span></div>
@@ -2208,7 +2234,7 @@ function viewRide(){
     <div class="ctl"><label><span>Mode · grade</span></label><div class="row"><button data-ract="mode" id="modeBtn">ERG</button><span class="row" id="gradeRow" style="flex:1;flex-wrap:nowrap"><button class="minus" data-ract="grade" data-v="-1">−</button><span class="val" id="gradeV"></span><button class="plus" data-ract="grade" data-v="1">+</button></span></div></div>
     <div class="ctl"><label>Workout</label><div class="row"><button data-ract="pause" id="pauseBtn">Start</button><button data-ract="extend"><b>+30</b><small>sec</small></button><button data-ract="skip"><b>▸▸</b><small>Skip</small></button></div></div>
   </div>
-  <div class="keys">Keyboard: Space start/pause · ↑/↓ intensity ±1% (gears when ERG is off) · ←/→ ±5 W · ] [ or Page Up/Down gears · swipe up/down to shift · T TV mode</div>
+  <div class="keys" aria-label="Keyboard and gesture shortcuts"><span><kbd>Space</kbd>start / pause</span><span><kbd>↑</kbd><kbd>↓</kbd>intensity ±1% · gears when ERG is off</span><span><kbd>←</kbd><kbd>→</kbd>±5 W</span><span><kbd>]</kbd><kbd>[</kbd>or <kbd>PgUp</kbd><kbd>PgDn</kbd>gears</span><span><kbd>swipe ↑↓</kbd>gears</span><span><kbd>T</kbd>TV mode</span></div>
   <div class="tvhint">Tap the screen for controls · Space pause · ↑/↓ intensity or gears · ←/→ ±5 W · T or Esc to exit</div>
   </div>`;
 }
@@ -2514,6 +2540,7 @@ function viewAbout(){
     <li><b>Session & plan links</b>: open any session and press <i>🔗 Share link</i> – or share a whole plan from its group. The session travels inside the link (after the #, which is never sent to a server) and targets are in % of FTP, so they fit whoever opens it. Made for coaches and training buddies.</li>
     <li><b>Paste or plan with your own AI</b>: paste a session from a coach, a .zwo text or an AI’s answer, in a simple text format (<i>3x(8m 95%, 4m 55%)</i>). <i>Copy prompt</i> puts your numbers and the format on the clipboard for the AI you already use – ${APP.name} itself has no AI and sends nothing.</li>
     <li><b>Install it like an app</b>: in Chrome or Edge use the install icon in the address bar, on Android ⋮ → <i>Install app</i>. It then opens in its own window with its own icon – still the same private, offline-capable app. On iPad/iPhone keep using the Bluefy browser: Safari (and so a home-screen app) has no Bluetooth.</li>
+    <li><b>Low battery warning</b>: on a laptop or tablet running on battery you get a warning at 20 %, 10 % and 5 % (Chrome and Edge – Safari doesn’t share battery information). Your ride is saved every 10 seconds anyway, so you can resume after a shutdown.</li>
     <li><b>Beep volume</b>: whisper, talk or shout – the shout is a sharper two-tone beep that cuts through music or a race stream. Set it under Ride settings; each choice plays a test beep.</li>
     <li><b>Training summary</b>: copy your last 4 weeks as text, or all rides as CSV, for a coach, a spreadsheet or your AI.</li>
     <li><b>GPX routes</b>: drop in a .gpx (from Komoot, Strava, Garmin…) and it becomes an ERG session – flats in your endurance zone, climbs by gradient, descents to recover, hairpins a little easier. Ride it at real length or condensed with the duration slider.</li>
