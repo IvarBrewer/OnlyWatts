@@ -7,12 +7,12 @@
 
 # OnlyWatts
 
-**A minimalist, free ERG trainer app for smart trainers.** Try it: [ivarbrewer.github.io/OnlyWatts](https://ivarbrewer.github.io/OnlyWatts/) – it can be installed on a phone, tablet or computer like an app.
+**A minimalist, free ERG trainer app for smart trainers.** Try it: [onlywatts.app](https://onlywatts.app/) – it can be installed on a phone, tablet or computer like an app.
 For riders who don’t need virtual worlds, avatars or entertainment – just structured sessions, clear numbers and their own judgement.
 
 ![Ride screen](screenshots/ride-dark.jpg)
 
-- **Try it:** https://www.ivarbrouwer.nl/onlywatts/app/
+- **Try it:** https://onlywatts.app (also at https://www.ivarbrouwer.nl/onlywatts/app/)
 - **About:** https://www.ivarbrouwer.nl/onlywatts
 
 ## Features
@@ -23,6 +23,9 @@ For riders who don’t need virtual worlds, avatars or entertainment – just st
 - **Session builder**: add increasing / flat / decreasing blocks per zone, select one or a group to move, duplicate or delete, edit single blocks (shape, zone, duration, exact % FTP), undo; or start from a copy of any built-in session
 - **Training** in five sections – Recovery, Endurance (Z2), Aerobic, 6- & 2-minute blocks, Sprints – 52 sessions plus a ramp test, short efforts set from your own power curve; **Watch along** (8 Z2 sessions to ride while a race is on, with an always-on-top mini window in Chrome/Edge), **Iconic races** (Strade, Sanremo, Flanders, Roubaix, Amstel, Flèche, LBL, Lombardia), **Famous climbs** (Alpe d’Huez, Stelvio, Ventoux, Galibier, Tourmalet), **Race themes** (TT, track, cyclocross)
 - **Virtual shifting** without extra hardware: 24 gears when ERG is off or in *Free ride* – swipe up/down (touch screen or trackpad), on screen, keyboard (`]` `[`, `+` `−`, Page Up/Down) or a Bluetooth clicker; gradient, rolling and air resistance are scaled like a real gear (FTMS simulation mode). GPX routes with ERG off follow the real gradient
+- **Running** (new in 0.41, beta): Bluetooth treadmills (FTMS – speed, incline, distance, HR; incline follows the session, belt speed only with *Auto speed* switched on) and footpods (RSC). Threshold pace, pace zones, 47 sessions incl. walk–run, Yasso 800s, hill repeats, Zevenheuvelenloop, Egmond, Dam tot Damloop, Boston's Newton hills, New York's bridges, track and cross-country
+- **Quick sessions** (15–30 min) for rowing and cycling
+- **Rowing** (new in 0.37, beta): pick 🚣 on the dashboard – Bluetooth rowers (FTMS), Concept2 PM5, or PM3/PM4 via USB (experimental, Chrome/Edge desktop). Split per 500 m, stroke-rate advice, metres, projected finish, 36 rowing sessions incl. the Boat Race, Head of the River (Thames & Amstel), Bosbaan 2000 m, Henley and Ergohead
 - Low battery warning during rides (20 / 10 / 5 %, Chrome & Edge); rides are saved every 10 s and can be resumed
 - Countdown beeps (volume: whisper, talk or shout) and optional voice cues (female or male voice)
 - TV mode (full screen, big numbers) and offline use – the hosted version caches itself via `sw.js`
