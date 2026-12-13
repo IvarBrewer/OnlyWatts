@@ -273,6 +273,10 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 #welcome .wl-foot a{color:var(--text)}#welcome .wl-back{opacity:.8}#welcome .wl-foot button{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;min-height:0}
 @media (max-aspect-ratio:23/20){#welcome .wl-in{align-items:flex-start}#welcome .wl-text{max-width:560px}}
 @media (max-width:520px){#welcome .wl-sports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#welcome .wl-sports button{flex-direction:column;gap:4px;padding:10px 4px;font-size:15px}#welcome .wl-pts{font-size:14px}}
+#btGuide .btg{max-width:480px}#btGuide .btg-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);margin-bottom:10px}
+#btGuide h3{margin:0 0 8px;font-size:20px;line-height:1.25}#btGuide .btg-steps{margin:12px 0 14px;padding-left:22px;display:grid;gap:6px;line-height:1.45}#btGuide code{font-size:.92em}
+#btGuide .btg-link{display:flex;gap:6px;margin-bottom:14px}#btGuide .btg-link input{flex:1;min-width:0;font-size:13px}#btGuide a.btn{font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 16px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}#btGuide a.btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#btGuide .btg-note{margin:12px 0 0}
 #gearCtl.dim .gearval{opacity:.45}#mTgt.guide{-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1.5px,.035em) currentColor;paint-order:stroke}#gearCtl button.big svg{width:1.35em;height:1.35em;display:block;margin:auto}button.big{min-width:56px;font-size:24px}
 @media (prefers-reduced-motion:reduce){.gearval.bump{animation:none}}
 .shiftmode .metrics,.shiftmode #rideCv,.shiftmode .crs{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -448,7 +452,7 @@ const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:fal
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.47',
+  version:'0.48',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -1522,8 +1526,56 @@ function setChip(){
 }
 function needBT(){
   if(navigator.bluetooth)return true;
-  toast('This browser has no Web Bluetooth. Use Chrome/Edge on desktop or Android, or the Bluefy browser on iPad.');return false;
+  btGuide(true);return false;
 }
+/* ================= browser check (v0.48) – say up front where Bluetooth works, instead of failing at Connect =================
+   Web Bluetooth: Chrome & Edge (desktop, Android), Opera; Bluefy on iPhone/iPad. Not: Safari, Firefox, any iOS browser, Brave (off by default). */
+const BLUEFY='https://apps.apple.com/app/id1492822055';
+function btEnv(){
+  const ua=navigator.userAgent||'',ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  return{ok:!!navigator.bluetooth,ios,android:/Android/.test(ua),brave:!!navigator.brave,
+    firefox:/Firefox|FxiOS/.test(ua),chromium:/Chrome|Chromium|Edg\//.test(ua)&&!/OPR|SamsungBrowser|YaBrowser/.test(ua)&&!navigator.brave,safari:/Safari/.test(ua)&&!/Chrome|Chromium|CriOS|Edg|OPR|FxiOS|EdgiOS/.test(ua)}}
+function btAdvice(){
+  const e=btEnv(),dev=isRow()?'rower':isRun()?'treadmill':'smart trainer';
+  if(e.ios)return{k:'ios',title:'On iPhone and iPad, use the Bluefy browser',
+    why:`Apple doesn’t let websites use Bluetooth – not in Safari, and not in Chrome or any other browser on iPhone or iPad. The free <b>Bluefy</b> browser does, so your ${dev} can connect there.`,
+    steps:['Install <b>Bluefy – Web BLE Browser</b> from the App Store (free).','Open Bluefy and go to <b>onlywatts.app</b> – or copy the link below and paste it there.','Connect your '+dev+' and start a session.'],
+    main:{label:'Get Bluefy in the App Store',href:BLUEFY}};
+  if(e.brave)return{k:'brave',title:'Brave has Bluetooth switched off',
+    why:`Brave turns off Bluetooth for websites by default, so your ${dev} can’t connect here yet.`,
+    steps:['Open <b>Chrome</b> or <b>Edge</b> and go to <b>onlywatts.app</b> – the easiest way.','Or, in Brave: open <code>brave://flags</code>, search “Web Bluetooth”, set it to Enabled and restart Brave.'],main:null};
+  if(!window.isSecureContext&&location.protocol!=='file:')return{k:'insecure',title:'Open the secure address',
+    why:'Bluetooth only works on a secure (https) address.',steps:['Go to <b>https://onlywatts.app</b>.'],main:{label:'Go to onlywatts.app',href:'https://onlywatts.app/'+location.hash}};
+  if(e.chromium&&!e.android)return{k:'chromium',title:'Bluetooth for websites is switched off here',
+    why:`This browser can do Bluetooth, but it’s switched off – this happens on Linux, or when an organisation manages the browser. Your ${dev} can’t connect until it’s on.`,
+    steps:['On Linux: open <code>chrome://flags</code>, enable <b>Experimental Web Platform features</b> and restart the browser.','Or use Chrome or Edge on a Mac, Windows PC or Android phone.'],main:null};
+  if(e.android)return{k:'android',title:'Open OnlyWatts in Chrome',
+    why:`This browser can’t use Bluetooth for websites, so your ${dev} can’t connect here. Chrome on Android can.`,
+    steps:['Tap <b>Open in Chrome</b> below – or copy the link and paste it in Chrome.','Connect your '+dev+' and start a session.'],
+    main:{label:'Open in Chrome',href:'intent://'+location.host+location.pathname+location.search+location.hash+'#Intent;scheme=https;package=com.android.chrome;end'}};
+  return{k:'desktop',title:'Open OnlyWatts in Chrome or Edge',
+    why:`${e.safari?'Safari':e.firefox?'Firefox':'This browser'} can’t use Bluetooth for websites, so your ${dev} can’t connect here. Chrome and Edge can – on Mac, Windows, Linux and Android.`,
+    steps:['Open <b>Chrome</b> or <b>Edge</b> (free to download if you don’t have them).','Go to <b>onlywatts.app</b> – or copy the link below and paste it there.','Connect your '+dev+' and start a session.'],main:null}}
+function btGuide(fromConnect){
+  if(navigator.bluetooth||$('#btGuide'))return;const A=btAdvice(),url=location.href.replace(/^file:.*/,'https://onlywatts.app/');
+  const bd=document.createElement('div');bd.className='modal-bd';bd.id='btGuide';
+  bd.innerHTML=`<div class="modal btg" role="dialog" aria-modal="true" aria-labelledby="btgT">
+    <div class="btg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg></div>
+    <h3 id="btgT">${A.title}</h3><p class="muted">${A.why}</p>
+    <ol class="btg-steps">${A.steps.map(s=>`<li>${s}</li>`).join('')}</ol>
+    <div class="btg-link"><input readonly value="${esc(url)}" aria-label="Link to this page" onfocus="this.select()"><button data-b="copy">Copy link</button></div>
+    <div class="modal-btns">${A.main?`<a class="btn primary" href="${A.main.href}" ${A.k==='ios'?'target="_blank" rel="noopener"':''}>${A.main.label}</a>`:''}<button data-b="close" class="${A.main?'':'primary'}">${fromConnect?'OK':'Look around first'}</button></div>
+    ${fromConnect?'':'<p class="small muted btg-note">You can still browse the sessions, build your own and try a ride in simulation here – only connecting needs the other browser.</p>'}
+  </div>`;
+  const done=()=>{bd.remove();document.removeEventListener('keydown',key,true);try{sessionStorage.setItem('erglite_btSeen','1')}catch(e){}};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done()}};
+  bd.addEventListener('click',async e=>{if(e.target===bd)return done();const b=e.target.closest('[data-b]');if(!b)return;
+    if(b.dataset.b==='close')return done();
+    if(b.dataset.b==='copy'){try{await navigator.clipboard.writeText(url);b.textContent='Copied ✓'}catch(er){const i=bd.querySelector('.btg-link input');i.focus();i.select();try{document.execCommand('copy');b.textContent='Copied ✓'}catch(e2){b.textContent='Select & copy'}}}});
+  document.addEventListener('keydown',key,true);document.body.appendChild(bd);(bd.querySelector('.primary')||bd.querySelector('button')).focus()}
+function btCheckOnLoad(){                         // once per visit, after the welcome screen if that is open
+  if(navigator.bluetooth)return;let seen=null;try{seen=sessionStorage.getItem('erglite_btSeen')}catch(e){}if(seen)return;
+  const go=()=>{if($('#welcome')){setTimeout(go,400);return}btGuide(false)};setTimeout(go,600)}
 async function connectTrainer(){
   if(BT.connected){ask('Disconnect the trainer?','',{yes:'Disconnect'}).then(ok=>{if(ok){BT.userDisc=true;BT.dev.gatt.disconnect()}});return}
   if(!needBT())return;
@@ -2698,7 +2750,7 @@ function ridesCSV(){const D=[5,60,300,1200],h=['date','session','duration_s','av
   const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
   return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};return[r.date,r.name,r.dur,r.avg,r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,r.ftp,...D.map(x=>b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
 /* ---------- dashboard ---------- */
-const CHANGES=[['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+const CHANGES=[['0.48','In a browser that can’t use Bluetooth, the app now says so right away – and points you to the one that can: Chrome or Edge, or Bluefy on iPhone and iPad.'],['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
   ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
   ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
   ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
@@ -3497,6 +3549,7 @@ document.addEventListener('keydown',e=>{if(WL&&e.key==='Escape')wlClose(null)},t
 render();
 initStorage();
 if(location.hash==='#welcome'||(FIRST_VISIT&&!store.get('welcomed')&&!/^#s=/.test(location.hash)))wlOpen();
+btCheckOnLoad();
 function updateOnline(){document.body.classList.toggle('offline',!navigator.onLine)}
 window.addEventListener('offline',()=>{updateOnline();toast('You’re offline – training keeps working.')});
 window.addEventListener('online',()=>{updateOnline();toast('Back online'+(rides[0]&&Date.now()-rides[0].id<6*3600e3?' – your latest ride can be uploaded from History.':'.'))});
