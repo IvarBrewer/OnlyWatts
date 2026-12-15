@@ -231,7 +231,7 @@ html[data-surface="rivulets"] .m.drip::after{animation:drip 1.6s ease-in forward
 .dash-share{display:flex;flex-direction:column;gap:8px;margin-top:8px}.dash-share button{text-align:left}
 textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2,transparent);color:inherit}
 pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padding:10px;border-radius:8px}
-.dash-intro{display:flex;align-items:center;gap:16px;margin-bottom:16px}.dash-intro h2{margin:0}.dash-intro p{margin:4px 0 0}
+.dash-intro{display:flex;align-items:center;gap:12px;margin-bottom:16px}.dash-intro h2{margin:0}.dash-intro p{margin:4px 0 0}
 .brand-icon{display:flex;flex:none}.brand-icon svg{display:block;width:100%;height:100%}
 .dash-intro .brand-icon{width:56px;height:56px}
 .about-hero{display:flex;align-items:center;gap:20px;margin:6px 0 18px}.about-hero .brand-icon{width:84px;height:84px}
@@ -273,10 +273,17 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 #welcome .wl-foot a{color:var(--text)}#welcome .wl-back{opacity:.8}#welcome .wl-foot button{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;min-height:0}
 @media (max-aspect-ratio:23/20){#welcome .wl-in{align-items:flex-start}#welcome .wl-text{max-width:560px}}
 @media (max-width:520px){#welcome .wl-sports{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#welcome .wl-sports button{flex-direction:column;gap:4px;padding:10px 4px;font-size:15px}#welcome .wl-pts{font-size:14px}}
-#btGuide .btg{max-width:480px}#btGuide .btg-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);margin-bottom:10px}
+#btGuide .btg,#btOff .btg{max-width:480px}#btOff .btg-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;margin-bottom:10px}#btOff .btg-ic.off{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}#btOff .btg-ic.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}#btOff h3{margin:0 0 8px;font-size:20px;line-height:1.25}#btOff .btg-steps{margin:12px 0 10px;padding-left:22px;display:grid;gap:6px;line-height:1.45}#btOff .btg-live{min-height:1.2em;margin:0 0 12px}#btOff .btg-live.still{color:var(--bad);font-weight:600}.warnbox.btoff{border-color:var(--bad)}#btGuide .btg-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);margin-bottom:10px}
 #btGuide h3{margin:0 0 8px;font-size:20px;line-height:1.25}#btGuide .btg-steps{margin:12px 0 14px;padding-left:22px;display:grid;gap:6px;line-height:1.45}#btGuide code{font-size:.92em}
 #btGuide .btg-link{display:flex;gap:6px;margin-bottom:14px}#btGuide .btg-link input{flex:1;min-width:0;font-size:13px}#btGuide a.btn{font:inherit;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 16px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-weight:600}#btGuide a.btn:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #btGuide .btg-note{margin:12px 0 0}
+#dlNote{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:25;width:min(560px,calc(100vw - 24px));background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:14px}
+#dlNote .dl-l{display:flex;gap:10px;align-items:flex-start}#dlNote .dl-l>span:nth-child(2){flex:1;min-width:0;line-height:1.45}#dlNote .dl-f{word-break:break-all}
+#dlNote .dl-ic{color:var(--accent);font-weight:700}#dlNote .dl-b{display:flex;gap:10px;align-items:center;flex:none}#dlNote .linkbtn{color:var(--accent);text-decoration:underline}
+#dlNote .dl-x{padding:0 6px;font-size:20px;line-height:1;min-height:0;background:none;border:0;color:var(--muted)}#dlNote .dl-i{margin:8px 0 0 24px;line-height:1.5;color:var(--muted)}
+.keptinfo{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}.keptinfo h3{margin:0 0 6px;color:var(--ok)}.keptinfo p{margin:0 0 8px;line-height:1.5;max-width:640px}
+.kept{margin:0 0 10px;color:var(--muted)}.kept-ok{color:var(--ok);font-weight:700;margin-right:2px}.kept .linkbtn{color:var(--accent);text-decoration:underline}
+.abrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.abrow>div:first-child{flex:1;min-width:220px}
 #gearCtl.dim .gearval{opacity:.45}#mTgt.guide{-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1.5px,.035em) currentColor;paint-order:stroke}#gearCtl button.big svg{width:1.35em;height:1.35em;display:block;margin:auto}button.big{min-width:56px;font-size:24px}
 @media (prefers-reduced-motion:reduce){.gearval.bump{animation:none}}
 .shiftmode .metrics,.shiftmode #rideCv,.shiftmode .crs{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -292,6 +299,7 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
   background:color-mix(in srgb,var(--sc) 13%,transparent)!important;border:1px solid color-mix(in srgb,var(--sc) 45%,var(--line))!important;border-radius:0 10px 10px 0;padding:0 10px}
 .sportseg:disabled{opacity:1;cursor:default}.sportseg .semoji{font-size:14px;line-height:1}.sportseg .schev{font-size:9px;opacity:.6}
 svg.sicon{display:block;fill:currentColor;flex:none}
+.phead{--phs:calc(15px * 1.4 + 22px);flex:none;width:var(--phs);height:var(--phs);display:inline-grid;place-items:center;clip-path:url(#owShape);background:var(--sc);color:#fff;vertical-align:middle}.phead svg.sicon{width:66%;height:66%}.ph2{display:flex;align-items:center;gap:12px}.ph2>span{min-width:0}.phead.sm{--phs:24px;margin:0}.card .name.hasicon{display:flex;align-items:center;gap:10px;min-width:0}.card .top:has(.hasicon){align-items:center}.phead.sm svg.sicon{width:16px;height:16px}
 .hicon{display:inline-flex;vertical-align:-3px;margin-right:6px}.hicon svg.sicon{width:18px;height:18px}h3 .hicon svg.sicon{width:20px;height:20px}
 .sportseg svg.sicon{width:20px;height:20px}.sportmenu .sq svg.sicon{width:24px;height:24px}.abtabs .sq svg.sicon{width:22px;height:22px}.sporttab .si svg.sicon{width:40px;height:40px}
 @media (max-width:520px){.sporttab .si svg.sicon{width:30px;height:30px}}
@@ -452,7 +460,7 @@ const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:fal
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.48',
+  version:'0.52',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -523,6 +531,8 @@ function sportChip(){const m=$('#sportMenu');if(!m)return;const k=SPORT(),lock=!
   m.innerHTML=Object.entries(SPORTS).map(([q,o])=>`<button role="menuitemradio" aria-checked="${q===k}" class="${q===k?'on':''}" style="--sc:${SPORT_COL[q]}" data-act="sport" data-v="${q}" ${o.soon?'disabled':''}><span class="sq" aria-hidden="true">${sIcon(q)}</span><span>${o.name}</span>${o.soon?'<small>coming soon</small>':o.beta?'<small><span class="beta">Beta</span></small>':''}</button>`).join('')}
 function sportMenu(open,btn){const m=$('#sportMenu');if(!m)return;m.hidden=!open;document.querySelectorAll('.sportseg').forEach(b=>b.setAttribute('aria-expanded',String(!!open&&b===btn)));
   if(open&&btn){const r=btn.getBoundingClientRect(),hr=document.querySelector('header').getBoundingClientRect(),w=Math.min(240,innerWidth-20);m.style.top=(r.bottom-hr.top+6)+'px';m.style.left=Math.max(10,Math.min(r.left-hr.left,innerWidth-w-10))+'px';m.style.width=w+'px'}}
+/* page headers start with the sport's squircle – people look at the page title, not the menu, to see where they are (v0.51) */
+const pIcon=(k=SPORT())=>`<span class="phead" style="--sc:${SPORT_COL[k]||SPORT_COL.bike}" title="${SPORTS[k]?SPORTS[k].name:''}" aria-hidden="true">${sIcon(k)}</span>`;
 const isRow=()=>SPORT()==='row',isRun=()=>SPORT()==='run',isBike=()=>SPORT()==='bike';
 const wSport=w=>(w&&w.sport)||'bike',rSport=r=>(r&&r.sport)||'bike';
 const F=()=>isRow()?Math.max(50,+profile.rowFtp||200):isRun()?Math.max(80,+profile.runFtp||200):Math.max(50,+profile.ftp||250);
@@ -1390,7 +1400,7 @@ function viewBuilder(){
        <button data-bact="dup">⧉ Duplicate</button><button class="danger" data-bact="del">Delete</button><button data-bact="none" aria-label="Close">✕</button></div>
        <p class="muted small" style="margin:6px 0 0">Select a single block to change its shape, zone, duration or ${isRow()?'split':isRun()?'pace and incline':'power'}.</p>`;
   const hint=bl.length?'Tap a block to edit it · drag blocks to reorder · Shift-click selects a range, Cmd/Ctrl-click adds to the selection.':'Drag blocks here from Step 1 – for example a Z1 ↗ warm-up, a few Z4 ▬ intervals and a Z1 ↘ cool-down.';
-  return`<div class="row" style="margin-bottom:12px"><button data-act="tab" data-v="workouts">← Workouts</button>
+  return`<div class="row" style="margin-bottom:12px"><button data-act="tab" data-v="workouts">← Workouts</button>${pIcon()}
     <input id="bName" class="bname" value="${esc(c.name)}" aria-label="Session name">
     <span class="muted small">${fmt(s)} · ${isBike()?`TSS ${Math.round(m.tss)} · IF ${m.if.toFixed(2)}`:`≈ ${(segs.reduce((a,g)=>{const w=g.w2!=null?(g.w+g.w2)/2:g.w;return a+(isRow()?rowV(w)*g.d:Math.min(tmMaxW(),w/gapF(g.inc||0))/60*g.d)},0)/1000).toFixed(1)} km`} · saved automatically</span>
     <span style="flex:1"></span><button data-bact="undo" ${ui.bundo.length?'':'disabled'}>↶ Undo</button><button class="go" data-act="bride" ${bl.length?'':'disabled'}>▶ Ride</button></div>
@@ -1573,6 +1583,43 @@ function btGuide(fromConnect){
     if(b.dataset.b==='close')return done();
     if(b.dataset.b==='copy'){try{await navigator.clipboard.writeText(url);b.textContent='Copied ✓'}catch(er){const i=bd.querySelector('.btg-link input');i.focus();i.select();try{document.execCommand('copy');b.textContent='Copied ✓'}catch(e2){b.textContent='Select & copy'}}}});
   document.addEventListener('keydown',key,true);document.body.appendChild(bd);(bd.querySelector('.primary')||bd.querySelector('button')).focus()}
+/* Bluetooth switched off (v0.49): websites can't turn it on – but they can notice, and say so before you hit a dead end.
+   getAvailability() = false when there's no adapter or (in most browsers) it's switched off; availabilitychanged fires when that changes. */
+const BTST={avail:null};
+function btOffSteps(){const e=btEnv(),ua=navigator.userAgent||'';
+  if(e.ios)return['Swipe down from the top-right corner of the screen to open <b>Control Centre</b>.','Tap the <b>Bluetooth</b> icon so it turns blue.','If Bluefy asks for Bluetooth access, tap <b>Allow</b> (or: Settings › Bluefy › Bluetooth).'];
+  if(e.android)return['Swipe down from the top of the screen.','Tap <b>Bluetooth</b> so it turns on.'];
+  if(/Windows/.test(ua))return['Click the network / volume icons at the bottom right to open <b>Quick Settings</b>.','Click <b>Bluetooth</b> so it turns on.'];
+  if(/Macintosh|Mac OS X/.test(ua))return['Click the <b>Control Centre</b> icon in the menu bar (top right).','Click <b>Bluetooth</b> and switch it on.','The first time, macOS may ask whether the browser may use Bluetooth – click <b>Allow</b> (or: System Settings › Privacy & Security › Bluetooth).'];
+  return['Open your system menu or settings.','Switch <b>Bluetooth</b> on.']}
+function btOffModal({dev='trainer',ride=false,onConnect=null,onSim=null,onOpen=null}={}){
+  if($('#btOff'))return;const bd=document.createElement('div');bd.className='modal-bd';bd.id='btOff';
+  const body=on=>on?`<div class="btg-ic ok" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3 id="btoT">Bluetooth is on</h3><p class="muted">Ready to connect your ${dev}.</p>
+      <div class="modal-btns">${onConnect?`<button data-b="conn" class="primary">Connect ${dev}</button>`:''}<button data-b="close" class="${onConnect?'':'primary'}">${onConnect?'Not now':'OK'}</button></div>`
+    :`<div class="btg-ic off" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/><path d="M3 3l18 18"/></svg></div>
+      <h3 id="btoT">Bluetooth is off</h3><p class="muted">Your ${dev} connects over Bluetooth, and it’s switched off on this ${btEnv().ios||btEnv().android?'device':'computer'}. A website can’t switch it on – it takes two taps:</p>
+      <ol class="btg-steps">${btOffSteps().map(s=>`<li>${s}</li>`).join('')}</ol>
+      <p class="small muted btg-live" aria-live="polite">${BTST.avail===null?'':'This message updates by itself once Bluetooth is on.'}</p>
+      <div class="modal-btns"><button data-b="check" class="primary">I’ve turned it on</button>${ride?`<button data-b="sim">Simulate instead</button><button data-b="open">Open anyway</button>`:`<button data-b="close">Cancel</button>`}</div>`;
+  bd.innerHTML=`<div class="modal btg" role="dialog" aria-modal="true" aria-labelledby="btoT"><div class="btoff-in">${body(false)}</div></div>`;
+  const inner=bd.querySelector('.btoff-in'),show=on=>{inner.innerHTML=body(on);(inner.querySelector('.primary')||inner.querySelector('button')).focus()};
+  const done=()=>{bd.remove();document.removeEventListener('keydown',key,true);BTST.onChange=null};
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done()}};
+  BTST.onChange=on=>{if(on)show(true)};
+  bd.addEventListener('click',async e=>{if(e.target===bd)return done();const b=e.target.closest('[data-b]');if(!b)return;const k=b.dataset.b;
+    if(k==='close')return done();
+    if(k==='conn'){done();onConnect&&onConnect();return}
+    if(k==='sim'){done();onSim&&onSim();return}
+    if(k==='open'){done();onOpen&&onOpen();return}
+    if(k==='check'){const v=await btAvail();if(v!==false){BTST.avail=v;render&&ui.view!=='ride'&&render();show(true)}
+      else{const l=inner.querySelector('.btg-live');l.textContent='Still off – check the steps above, then try again.';l.classList.add('still')}}});
+  document.addEventListener('keydown',key,true);document.body.appendChild(bd);show(false)}
+async function btAvail(){try{return navigator.bluetooth&&navigator.bluetooth.getAvailability?await navigator.bluetooth.getAvailability():null}catch(e){return null}}
+function btIsOffError(e){return e&&e.name==='NotFoundError'&&/adapter|turned off|powered|unavailable|not available/i.test(e.message||'')}
+function btWatch(){
+  if(!navigator.bluetooth)return;btAvail().then(v=>{BTST.avail=v;if(v===false&&ui.view!=='ride')render()});
+  try{navigator.bluetooth.addEventListener('availabilitychanged',e=>{const was=BTST.avail;BTST.avail=e.value;if(BTST.onChange)BTST.onChange(e.value);if(was!==e.value&&ui.view!=='ride')render()})}catch(e){}}
 function btCheckOnLoad(){                         // once per visit, after the welcome screen if that is open
   if(navigator.bluetooth)return;let seen=null;try{seen=sessionStorage.getItem('erglite_btSeen')}catch(e){}if(seen)return;
   const go=()=>{if($('#welcome')){setTimeout(go,400);return}btGuide(false)};setTimeout(go,600)}
@@ -1584,7 +1631,7 @@ async function connectTrainer(){
     BT.dev=dev;BT.userDisc=false;
     dev.removeEventListener('gattserverdisconnected',onTrainerDisc);dev.addEventListener('gattserverdisconnected',onTrainerDisc);
     await setupTrainer();
-  }catch(e){BT.connecting=false;setChip();if(e.name!=='NotFoundError')toast('Trainer: '+e.message)}
+  }catch(e){BT.connecting=false;setChip();if(btIsOffError(e)){BTST.avail=false;btOffModal({dev:'trainer',onConnect:connectTrainer});return}if(e.name!=='NotFoundError')toast('Trainer: '+e.message)}
 }
 async function setupTrainer(){
   BT.connecting=true;setChip();
@@ -1685,7 +1732,7 @@ async function connectRower(){
     const dev=await navigator.bluetooth.requestDevice({filters:[{services:[FTMS]},{namePrefix:'PM5'}],optionalServices:[FTMS,C2S,HRS]});
     ROW.dev=dev;ROW.user=false;dev.removeEventListener('gattserverdisconnected',onRowDisc);dev.addEventListener('gattserverdisconnected',onRowDisc);
     await setupRower();
-  }catch(e){ROW.connecting=false;setChip();if(e.name!=='NotFoundError')toast('Rower: '+e.message)}
+  }catch(e){ROW.connecting=false;setChip();if(btIsOffError(e)){BTST.avail=false;btOffModal({dev:'rower',onConnect:connectRower});return}if(e.name!=='NotFoundError')toast('Rower: '+e.message)}
 }
 async function setupRower(){
   ROW.connecting=true;setChip();
@@ -1793,7 +1840,7 @@ async function connectTreadmill(){
   if(!navigator.bluetooth){needBT();return}
   try{const dev=await navigator.bluetooth.requestDevice({filters:[{services:[FTMS]},{services:[RSCS]}],optionalServices:[FTMS,RSCS,HRS]});
     RUN.dev=dev;RUN.user=false;dev.removeEventListener('gattserverdisconnected',onRunDisc);dev.addEventListener('gattserverdisconnected',onRunDisc);await setupRun()}
-  catch(e){RUN.connecting=false;setChip();if(e.name!=='NotFoundError')toast('Treadmill: '+e.message)}
+  catch(e){RUN.connecting=false;setChip();if(btIsOffError(e)){BTST.avail=false;btOffModal({dev:'treadmill',onConnect:connectTreadmill});return}if(e.name!=='NotFoundError')toast('Treadmill: '+e.message)}
 }
 async function setupRun(){
   RUN.connecting=true;setChip();const sv=await RUN.dev.gatt.connect();let ok=false;RUN.cp=null;RUN.ctl=false;RUN.inc=null;
@@ -1839,7 +1886,7 @@ async function connectHR(){
     BT.hdev=dev;BT.huser=false;
     dev.removeEventListener('gattserverdisconnected',onHrDisc);dev.addEventListener('gattserverdisconnected',onHrDisc);
     await setupHR();
-  }catch(e){if(e.name!=='NotFoundError')toast('HR: '+e.message)}
+  }catch(e){if(btIsOffError(e)){BTST.avail=false;btOffModal({dev:'heart-rate strap'});return}if(e.name!=='NotFoundError')toast('HR: '+e.message)}
 }
 async function setupHR(){
   const s=await BT.hdev.gatt.connect(),svc=await s.getPrimaryService(HRS),ch=await svc.getCharacteristic(HRM);
@@ -1875,7 +1922,7 @@ async function connectPM(){
     BT.pdev=dev;BT.puser=false;
     dev.removeEventListener('gattserverdisconnected',onPmDisc);dev.addEventListener('gattserverdisconnected',onPmDisc);
     await setupPM();
-  }catch(e){if(e.name!=='NotFoundError')toast('Power meter: '+e.message)}
+  }catch(e){if(btIsOffError(e)){BTST.avail=false;btOffModal({dev:'power meter'});return}if(e.name!=='NotFoundError')toast('Power meter: '+e.message)}
 }
 async function setupPM(){
   const s=await BT.pdev.gatt.connect(),svc=await s.getPrimaryService(CPS),ch=await svc.getCharacteristic(CPM);
@@ -2462,7 +2509,7 @@ function finishRide(){if(ride&&ride.sport==='run')runBelt(true);
     avgHr:hrs.length?Math.round(hrs.reduce((a,b)=>a+b,0)/hrs.length):null,maxHr:hrs.length?Math.max(...hrs):null,ftp:F(),
     test:!!ride.w.test,best60:Math.round(best60),sim:ride.sim,...(ride.sport!=='bike'?{sport:ride.sport,dist:Math.round(ride.dist||0)}:{}),segs:ride.segs.map(g=>({s:g.s,d:g.d,w:g.w,w2:g.w2,label:g.label,free:g.free})),
     data:{t:S.map(s=>s.t),ts:S.map(s=>s.ts),pw,cad:S.map(s=>s.cad),hr:S.map(s=>s.hr),spd:S.map(s=>s.spd),tgt:S.map(s=>s.tgt)},intensity:ride.intensity};
-  if(S.length>=30){rec.bests=bestEfforts(rec.data.pw);rides.unshift(rec);saveRide(rec)}
+  if(S.length>=30){rec.bests=bestEfforts(rec.data.pw);rides.unshift(rec);saveRide(rec);if(AB.dir)abWrite().then(()=>{if(ui.view==='summary')render()})}
   ui.view='summary';ui.rid=rec.id;ui.lastRec=rec;ride=null;render();
 }
 
@@ -2482,7 +2529,25 @@ function toTCX(r){
 ${pts}</Track></Lap></Activity></Activities></TrainingCenterDatabase>`;
 }
 const rideFileName=(r,k)=>`ride-${r.date.slice(0,16).replace(/[:T]/g,'-')}-${fileSlug(r.name).slice(0,40)}.${k}`;
-function download(name,text,type){const b=new Blob([text],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+function download(name,text,type){const b=new Blob([text],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);dlNote(name)}
+/* After a download: one line saying where it went and what it's called – details only for whoever asks (v0.50). */
+const FILE_INFO={
+  fit:'<b>.fit</b> is the standard workout file. Upload it to Strava, Garmin Connect, intervals.icu or TrainingPeaks – they read your power, heart rate and laps from it.',
+  tcx:'<b>.tcx</b> is an older workout file (from Garmin) that almost every platform accepts – use it where .fit isn’t accepted.',
+  json:'This is your <b>'+APP.name+' backup</b>: profile, settings, own sessions and all your rides in one file. Keep it somewhere safe – iCloud Drive, Dropbox, a USB stick – and use <i>Restore</i> (Profile › Backup) to bring everything back or move to another device.',
+  zwo:'<b>.zwo</b> is a Zwift workout file. Zwift and many other training apps can import it as a structured workout.',
+  erg:'<b>.erg</b> is a classic trainer-workout file with targets in watts. Many trainer apps can import it.',
+  mrc:'<b>.mrc</b> is a classic trainer-workout file with targets in % of FTP. Many trainer apps can import it.',
+  csv:'<b>.csv</b> is a simple table of all your sessions – it opens in Excel, Numbers or Google Sheets.'};
+function dlWhere(){const e=btEnv();return e.ios?'your downloads (Files app › Downloads)':e.android?'your Downloads':'your Downloads folder'}
+function dlNote(name){
+  const ext=(name.split('.').pop()||'').toLowerCase(),info=FILE_INFO[ext];let el=$('#dlNote');
+  if(!el){el=document.createElement('div');el.id='dlNote';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=`<div class="dl-l"><span class="dl-ic" aria-hidden="true">⬇</span><span>Saved to ${dlWhere()} as <b class="dl-f">${esc(name)}</b>${btEnv().ios||btEnv().android?'':' <span class="muted">(unless your browser asked where)</span>'}</span>
+    <span class="dl-b">${info?'<button class="linkbtn" data-dl="what">What’s this?</button>':''}<button class="dl-x" data-dl="x" aria-label="Close">×</button></span></div>${info?`<p class="dl-i" hidden>${info}</p>`:''}`;
+  el.hidden=false;clearTimeout(el._h);const arm=()=>{clearTimeout(el._h);el._h=setTimeout(()=>{if(!el.matches(':hover,:focus-within')&&el.querySelector('.dl-i')?.hidden!==false)el.hidden=true;else arm()},9000)};arm();
+  el.onclick=e=>{const b=e.target.closest('[data-dl]');if(!b)return;if(b.dataset.dl==='x'){el.hidden=true;return}
+    const i=el.querySelector('.dl-i');i.hidden=!i.hidden;b.textContent=i.hidden?'What’s this?':'Hide'}}
 /* ================= .FIT export (activity file with a lap per interval) ================= */
 const FIT_EPOCH=631065600;
 const FITCRC=[0x0000,0xCC01,0xD801,0x1400,0xF001,0x3C00,0x2800,0xE401,0xA001,0x6C00,0x7800,0xB401,0x5000,0x9C01,0x8801,0x4400];
@@ -2730,7 +2795,7 @@ function profileText(){const z=zones().map((Z,i)=>`Z${i+1} ${Z.name} ${i?Math.ro
 function aiPrompt(req,withRides){
   return`I ride indoors on a smart trainer with OnlyWatts (an ERG app). Please act as my cycling coach.\n\nWhat I’d like: ${req||'…'}\n\n${profileText()}${withRides&&rides.some(r=>!r.sim)?'\n\n'+summaryText(28,true):''}\n\nWrite the session(s) in the OnlyWatts text format below, inside one code block, so I can paste it straight into the app:\n\n${FMT_EXAMPLE}\n\nRules: ${FMT_RULES}`}
 function viewAI(){const req=ui.aiReq||'';
-  return`<h2>Plan with your own AI</h2>
+  return`<h2 class="ph2">${pIcon()}<span>Plan with your own AI</span></h2>
    <p class="muted">${APP.name} has no AI built in and sends nothing anywhere. Copy a prompt with your numbers to the AI you already use (ChatGPT, Claude, Gemini…), then paste its answer back here. Coaches can use the same format – or just send a session link.</p>
    <div class="panel"><h3>1 · Ask</h3><label class="small muted">What would you like?</label>
     <textarea id="aiReq" rows="2" placeholder="e.g. a 60-minute sweet spot session · a 4-week plan to build my 5-minute power, 3 rides a week">${esc(req)}</textarea>
@@ -2743,14 +2808,20 @@ function viewAI(){const req=ui.aiReq||'';
 /* ---------- training summary for your AI or coach ---------- */
 function summaryText(days=28,short=false){
   const list=rides.filter(r=>!r.sim&&Date.now()-r.id<days*864e5),c=curveOf(list.filter(countsForPB));
-  const ln=r=>{const b=rideBests(r)||{};return`${new Date(r.date).toISOString().slice(0,10)} · ${r.name} · ${fmt(r.dur)} · avg ${r.avg} W · NP ${r.np} W · IF ${r.if} · TSS ${r.tss}${r.avgHr?` · HR ${r.avgHr}/${r.maxHr}`:''}${b[300]?` · best 5 min ${b[300]} W`:''}${b[1200]?` · 20 min ${b[1200]} W`:''}`};
+  const ln=r=>{const b=rideBests(r)||{};return`${new Date(r.date).toISOString().slice(0,10)} · ${r.name} · ${rSport(r)==='bike'?'':SPORTS[rSport(r)].name.toLowerCase()+' · '}${fmt(r.dur)} · ${rideKeys(r,true).join(' · ')}${r.avgHr?` · HR ${r.avgHr}/${r.maxHr}`:''}${rSport(r)!=='run'&&b[300]?` · best 5 min ${b[300]} W`:''}${rSport(r)!=='run'&&b[1200]?` · 20 min ${b[1200]} W`:''}`};
   const wk=weekData().list.slice(-Math.ceil(days/7)).map(w=>`week of ${new Date(w.k).toISOString().slice(0,10)}: ${w.n} ride${w.n===1?'':'s'} · ${fmt(w.sec)} · TSS ${w.tss}`);
   return`${short?'My last':`${APP.name} training summary – last`} ${days} days${short?'':` (exported ${new Date().toISOString().slice(0,10)})`}:\n${list.length?list.map(ln).join('\n'):'no rides'}\nWeekly: ${wk.join(' | ')}\nBest efforts: ${[5,60,300,1200].filter(D=>c[D]).map(D=>`${pbLabel(D)} ${c[D].w} W`).join(' · ')||'–'}${short?'':'\n\n'+profileText()}`}
-function ridesCSV(){const D=[5,60,300,1200],h=['date','session','duration_s','avg_w','np_w','if','tss','kj','avg_hr','max_hr','ftp',...D.map(x=>'best_'+pbLabel(x).replace(' ','')),'simulated'];
+/* per-sport key numbers (v0.52): cycling = watts; rowing = distance, split, stroke rate (+ watts, which ergs show too); running = distance, pace, step rate – no watts */
+function rideCad(r){const c=r.data&&r.data.cad;if(!c||!c.length)return null;const v=c.filter(x=>x>0);return v.length>c.length*.3?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null}
+function rideKeys(r,long){const sp=rSport(r),c=rideCad(r),d=r.dist||0;
+  if(sp==='run')return[d?`${(d/1000).toFixed(2)} km`:null,d?`${fmtPace(d/r.dur*60)} /km`+(long?' avg pace':''):null,c?`${c} ${long?'steps/min':'spm'}`:null].filter(Boolean);
+  if(sp==='row')return[d?`${d.toLocaleString()} m`:null,`${fmtSplit(split(r.avg))} /500 m`+(long?' avg split':''),c?`${c} ${long?'strokes/min':'spm'}`:null,`${r.avg} W`+(long?' avg':'')].filter(Boolean);
+  return[`${r.avg} W avg`,`NP ${r.np}${long?' W':''}`,long?`IF ${r.if}`:null,`TSS ${r.tss}`].filter(Boolean)}
+function ridesCSV(){const D=[5,60,300,1200],h=['date','sport','session','duration_s','distance_m','avg_w','np_w','if','tss','kj','avg_hr','max_hr','ftp',...D.map(x=>'best_'+pbLabel(x).replace(' ','')),'simulated'];
   const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
-  return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};return[r.date,r.name,r.dur,r.avg,r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,r.ftp,...D.map(x=>b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
+  return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};const run=rSport(r)==='run';return[r.date,SPORTS[rSport(r)].name,r.name,r.dur,r.dist||'',run?'':r.avg,run?'':r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,run?'':r.ftp,...D.map(x=>run?'':b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
 /* ---------- dashboard ---------- */
-const CHANGES=[['0.48','In a browser that can’t use Bluetooth, the app now says so right away – and points you to the one that can: Chrome or Edge, or Bluefy on iPhone and iPad.'],['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+const CHANGES=[['0.52','History speaks each sport’s language: distance, split and stroke rate for rowing; distance, pace and step rate for running – also in the summary you copy for your coach or your AI.'],['0.51','Every page title now starts with the icon of the sport you’re in – so you see at a glance whether you’re building a ride, a row or a run.'],['0.50','After your first session the app explains once where it’s kept – on this device – and how to back it up. Downloads now say where they went and what the file is for. And on a computer with Chrome or Edge, the backup can save itself into a folder you choose, after every session.'],['0.49','Bluetooth switched off? The app now tells you on the home screen and before you start – with the two taps to switch it on for your device – and notices by itself when it’s back on.'],['0.48','In a browser that can’t use Bluetooth, the app now says so right away – and points you to the one that can: Chrome or Edge, or Bluefy on iPhone and iPad.'],['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
   ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
   ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
   ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
@@ -2776,7 +2847,7 @@ function viewHome(){
   const eff=[5,60,300,1200].map(D=>`<tr><td>${pbLabel(D)}</td><td><b>${a[D]?a[D].w+' W':'–'}</b></td><td>${a[D]&&b[D]?dashDelta(a[D].w,b[D].w,' W'):'<span class="muted small">–</span>'}</td></tr>`).join('');
   const seen=store.get('seenVer','0');
   const tabs=`<div class="sporttabs" role="tablist" aria-label="Sport">${Object.entries(SPORTS).map(([k,o])=>`<button role="tab" aria-selected="${k===SP}" class="sporttab${k===SP?' on':''}" style="--sc:${SPORT_COL[k]}" data-act="sport" data-v="${k}" ${o.soon?'disabled':''}><span class="si" aria-hidden="true">${sIcon(k)}</span><b>${o.name}${betaTag(k)}</b>${o.soon?'<small>coming soon</small>':k==='row'?'<small>Bluetooth · Concept2</small>':k==='run'?'<small>Treadmill · footpod</small>':'<small>Smart trainer · ERG</small>'}</button>`).join('')}</div>`;
-  return`<div class="dash"><div class="dash-intro"><span class="brand-icon" aria-hidden="true">${brandIcon()}</span><div><h2>${['Good morning','Good afternoon','Good evening'][new Date().getHours()<12?0:new Date().getHours()<18?1:2]} – ready to ${SPORTS[SP].verb}?</h2><p class="muted">Just the watts. Pick a session, ${SPORTS[SP].verb} it, and listen to your ${rw?'body':'legs'}.</p></div></div>
+  return`${navigator.bluetooth&&BTST.avail===false?warn():''}<div class="dash"><div class="dash-intro">${pIcon(SP)}<div><h2>${['Good morning','Good afternoon','Good evening'][new Date().getHours()<12?0:new Date().getHours()<18?1:2]} – ready to ${SPORTS[SP].verb}?</h2><p class="muted">Just the watts. Pick a session, ${SPORTS[SP].verb} it, and listen to your ${rw?'body':'legs'}.</p></div></div>
    ${tabs}
    ${resumeCard()}${ride}
    <div class="dash-grid">
@@ -2823,6 +2894,8 @@ function render(){document.body.classList.toggle('rowmode',SPORT()!=='bike');doc
   setChip();
 }
 function warn(){
+  if(navigator.bluetooth&&BTST.avail===false){const d=isRow()?'rower':isRun()?'treadmill':'trainer';
+    return`<div class="warnbox btoff"><b>Bluetooth is off on this ${btEnv().ios||btEnv().android?'device':'computer'}.</b> Turn it on to connect your ${d}. <button class="linkbtn" data-act="btoff">How?</button><span class="muted"> · This message disappears as soon as it’s on.</span></div>`}
   if(navigator.bluetooth)return'';
   return`<div class="warnbox"><b>No Bluetooth access in this browser.</b> To ${isRow()?'connect a rower':isRun()?'connect a treadmill':'control your KICKR'} use Chrome or Edge on desktop/Android, or the free <b>Bluefy</b> browser on iPad (Safari doesn’t support Web Bluetooth). You can still browse workouts and use “Simulate”.</div>`;
 }
@@ -2867,13 +2940,13 @@ function viewWorkouts(){
     return`<section class="wsec${open?' open':''}${fixed?' fixed':''}" id="sec-${x.replace(/[^\w]+/g,'-')}">${fixed?`<div class="wsec-h">${head}${x.startsWith('Plan · ')?`<span class="wsec-acts"><button class="sm" data-act="shareplan" data-v="${esc(x.slice(7))}">🔗 Share plan</button><button class="sm" data-act="delplan" data-v="${esc(x.slice(7))}">Delete plan</button></span>`:''}</div>`
       :`<button class="wsec-h" data-act="group" data-v="${esc(x)}" aria-expanded="${open}">${head}<span class="wsec-chev" aria-hidden="true">›</span></button>`}
      ${open?`<div class="grid">${x==='My sessions'?mine:''}${list.map(card).join('')}</div>`:''}</section>`};
-  return resumeCard()+warn()+`<h2>Workouts <span class="muted small">· <span class="hicon">${sIcon(SP)}</span>${SPORTS[SP].name} · ${SP==='run'?`threshold pace ${fmtPace(F())} /km`:`${rw?'rowing ':''}FTP ${F()} W${rw?' ('+fmtSplit(split(F()))+' /500 m)':''}`} · all targets scale from your profile</span></h2>${SPORTS[SP].beta?`<p class="small muted" style="margin:-4px 0 12px">${betaTag(SP)} ${BETA_NOTE}</p>`:''}`+groups.map(sec).join('');
+  return resumeCard()+warn()+`<h2 class="ph2">${pIcon(SP)}<span>Workouts <span class="muted small">· ${SPORTS[SP].name} · ${SP==='run'?`threshold pace ${fmtPace(F())} /km`:`${rw?'rowing ':''}FTP ${F()} W${rw?' ('+fmtSplit(split(F()))+' /500 m)':''}`} · all targets scale from your profile</span></span></h2>${SPORTS[SP].beta?`<p class="small muted" style="margin:-4px 0 12px">${betaTag(SP)} ${BETA_NOTE}</p>`:''}`+groups.map(sec).join('');
 }
 function viewPreview(){
   const w=WORKOUTS.find(x=>x.id===ui.wid),c=choice(w);
   const s=buildW(w),m=metrics(perSecond(s)),steps=nSteps(w,c.oi),cur=steps.findIndex(x=>x.n===c.n),lbl=w.label(c.n,w.opts?w.opts[c.oi]:null);
   const rows=s.map((g,i)=>{const a=g.w,b=g.w2!=null?g.w2:g.w,mid=(a+b)/2;return`<tr><td>${swatch(zKey(g,mid),g.free?'#a855f7':zColor(mid))}${g.label}</td><td>${fmt(g.d)}</td><td>${g.free?'free':wSport(w)==='run'?(g.w2!=null?fmtPace(a/gapF(g.inc||0))+'→'+fmtPace(b/gapF(g.inc||0)):fmtPace(a/gapF(g.inc||0)))+' <span class="muted small">/km · '+kmh(Math.min(tmMaxW(),mid/gapF(g.inc||0)))+' km/h'+(g.inc?' · '+g.inc+'%':'')+'</span>':wSport(w)==='row'?(g.w2!=null?fmtSplit(split(a))+'→'+fmtSplit(split(b)):fmtSplit(split(a)))+' <span class="muted small">/500 m · '+Math.round(mid)+' W</span>':g.w2!=null?a+'→'+b+' W':a+' W'}</td><td class="muted">${g.free?'':Math.round(mid/F()*100)+'%'}</td>${settings.cadence?`<td class="muted">${cadTxt(cadOf(g,mid))}</td>`:''}</tr>`}).join('');
-  return warn()+`<div class="row" style="margin-bottom:10px"><button data-act="tab" data-v="workouts">← Back</button><h2 style="margin:0 0 0 6px">${w.name}</h2><span class="tag">${w.cat}</span></div>
+  return warn()+`<div class="row" style="margin-bottom:10px"><button data-act="tab" data-v="workouts">← Back</button>${pIcon(wSport(w))}<h2 style="margin:0">${w.name}</h2><span class="tag">${w.cat}</span></div>
   <div class="panel"><p class="muted" style="margin-top:0">${w.desc}</p>
    ${w.opts?`<div class="row" style="margin-bottom:10px"><span class="muted small" style="width:110px">${['3030','2040','4020'].includes(w.id)?'Reps per set':'Interval length'}</span>${w.opts.map((o,i)=>`<button class="${i===c.oi?'sel':''}" data-act="opt" data-v="${i}">${w.id==='3030'?o+'×':o+' min'}</button>`).join('')}</div>`:''}
    ${steps.length>1?`<div class="row"><span class="muted small" style="width:110px">Duration</span><button data-act="nstep" data-v="-1" ${cur<=0?'disabled':''}>−</button>
@@ -2930,7 +3003,7 @@ function viewProfile(){
   const bar=z.map(x=>{const w=Math.max(0,Math.min(x.hi,1.6)-x.lo);return`<div style="flex:${w};background:${x.c}">${x.n}</div>`}).join('');
   const mhr=+profile.maxHr;
   const hrt=mhr?`<h3 style="margin-top:18px">Heart-rate zones</h3><table><tr><th>Zone</th><th>% max</th><th>bpm</th></tr>${HRZ.map(h=>`<tr><td>${h.n}</td><td>${h.lo*100}–${h.hi*100}%</td><td><b>${Math.round(h.lo*mhr)}–${Math.round(h.hi*mhr)}</b></td></tr>`).join('')}</table>`:'';
-  return`<h2>Profile &amp; zones</h2>
+  return`<h2 class="ph2">${pIcon()}<span>Profile &amp; zones</span></h2>
   <div class="panel"><h3>Your numbers</h3><p class="muted small" style="margin-top:0">Every workout is generated from these values. Changes save automatically.</p>
    ${isRun()?`<div class="form"><div><label>Threshold pace</label><div class="unit"><input type="text" inputmode="numeric" data-pace="1" value="${fmtPace(f)}" placeholder="5:00"><i>/km</i></div></div>${inp('tmMax','Treadmill top speed','km/h','18')}${inp('maxHr','Max heart rate (optional)','bpm')}</div>
    <div class="small muted" style="margin-top:10px">🏃 Threshold pace ${fmtPace(f)} /km = ${kmh(f)} km/h – roughly the pace you could race for an hour (for most runners close to 10 km race pace). From a recent 5 km: add about 4–5%, i.e. 12–15 s/km. Sessions never ask for more than your treadmill’s top speed. Your cycling and rowing numbers stay separate.</div></div>`
@@ -2995,6 +3068,7 @@ function backupPanel(){const b=backupStatus();
   return`<div class="panel bkpanel"><div class="row"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 2px">Backup</h3>
     <span class="small ${b.due?'bkdue':'muted'}">${b.txt}</span></div>
     <button class="primary" data-act="backup">⬇ Back up</button><button data-act="restore">⬆ Restore…</button></div>
+    ${abPanel()}
     <p class="small muted" style="margin:8px 0 0">Everything stays on your device. A backup is one file with your profile, settings, own sessions and all rides – keep it in iCloud Drive, Dropbox or wherever you like, and use Restore to move your data to another device.</p></div>`}
 function backupNudge(){
   const b=backupStatus(),sn=store.get('backupSnooze',0);
@@ -3010,9 +3084,42 @@ async function doBackup(){
   if(touch&&navigator.canShare){const f=new File([json],name,{type:'application/json'});
     if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:`${APP.name} backup`});done=true}catch(e){if(e.name==='AbortError')return}}}
   if(!done)download(name,json,'application/json');
-  store.set('lastBackup',{ts:Date.now(),rides:rides.length});
-  toast(`Backup saved: ${name}`);render();
+  store.set('lastBackup',{ts:Date.now(),rides:rides.length});store.set('infoKept',1);
+  if(done)toast(`Backup saved: ${name}`);render();
 }
+/* ================= where sessions live + automatic backup (v0.50) =================
+   First saved session: say once, calmly, where sessions are kept. After that: just '✓ Saved on this device'.
+   Chrome/Edge on a computer can write the backup into a folder you choose, after every session (File System Access). */
+const AB={dir:null,status:'off',name:''};                       // status: off | ok | needs (permission this visit) | error
+const BK_AUTO=`${APP.name.toLowerCase().replace(/[^a-z0-9]+/g,'')}-backup.json`;
+const canAutoBackup=()=>!!window.showDirectoryPicker&&!btEnv().android&&!btEnv().ios;
+function kvDB(){return new Promise(res=>{try{const r=indexedDB.open('onlywatts-kv',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
+async function kvGet(k){const db=await kvDB();if(!db)return null;return new Promise(res=>{const q=db.transaction('kv','readonly').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
+async function kvSet(k,v){const db=await kvDB();if(!db)return;return new Promise(res=>{const tx=db.transaction('kv','readwrite'),st=tx.objectStore('kv');v==null?st.delete(k):st.put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>res()})}
+async function abInit(){if(!canAutoBackup())return;AB.dir=await kvGet('backupDir');if(!AB.dir)return;AB.name=AB.dir.name;
+  try{AB.status=(await AB.dir.queryPermission({mode:'readwrite'}))==='granted'?'ok':'needs'}catch(e){AB.status='needs'}}
+async function abWrite(){                                       // the latest backup, always under the same name
+  if(!AB.dir)return false;
+  try{if((await AB.dir.queryPermission({mode:'readwrite'}))!=='granted'){AB.status='needs';return false}
+    const fh=await AB.dir.getFileHandle(BK_AUTO,{create:true}),w=await fh.createWritable();await w.write(JSON.stringify(backupData()));await w.close();
+    store.set('lastBackup',{ts:Date.now(),rides:rides.length});AB.status='ok';return true}catch(e){AB.status='error';AB.err=e.message;return false}}
+async function abChoose(){
+  try{const d=await window.showDirectoryPicker({id:'onlywatts-backup',mode:'readwrite',startIn:'documents'});AB.dir=d;AB.name=d.name;await kvSet('backupDir',d);store.set('infoKept',1);
+    const ok=await abWrite();toast(ok?`Automatic backup is on – saved in “${d.name}” as ${BK_AUTO}`:'Couldn’t write to that folder – try another one')}
+  catch(e){if(e.name!=='AbortError')toast('Couldn’t use that folder: '+e.message)}render()}
+async function abAllow(){if(!AB.dir)return;try{if((await AB.dir.requestPermission({mode:'readwrite'}))==='granted'&&await abWrite())toast(`Backed up to “${AB.name}”`)}catch(e){}render()}
+async function abOff(){AB.dir=null;AB.name='';AB.status='off';await kvSet('backupDir',null);render()}
+function abPanel(){if(!canAutoBackup())return'';
+  return`<div class="abrow"><div><b>Automatic backup</b> <span class="small muted">${AB.dir?`On – after every session, into “${esc(AB.name)}” as ${BK_AUTO}`:'Off – choose a folder once (e.g. in iCloud Drive or Dropbox) and the backup is written there after every session.'}</span>
+    ${AB.dir&&AB.status==='needs'?'<div class="small bkdue">Your browser wants permission again for this visit.</div>':''}${AB.status==='error'?`<div class="small bkdue">Last attempt failed: ${esc(AB.err||'')}</div>`:''}</div>
+    <div class="row">${AB.dir?`${AB.status==='needs'?'<button class="primary" data-act="aballow">Allow</button>':''}<button data-act="abchoose">Change folder</button><button data-act="aboff">Turn off</button>`:'<button data-act="abchoose">Choose a folder…</button>'}</div></div>`}
+function keptLine(r){                                            // under a just-finished, saved session
+  if(!(ui.lastRec&&ui.lastRec.id===r.id&&rides.some(x=>x.id===r.id)))return'';
+  if(!store.get('infoKept'))return`<div class="panel keptinfo"><h3>✓ Saved – on this device</h3>
+    <p>Your sessions are kept in this browser on this device – not in a cloud, and not with us. App updates don’t touch them. Clearing your browser data, or switching to another browser or device, does.</p>
+    <p class="small muted">So now and then, make a backup: one file with everything, to keep wherever you like.</p>
+    <div class="row"><button class="primary" data-act="backup">⬇ Back up now</button>${canAutoBackup()?'<button data-act="abchoose">Back up automatically…</button>':''}<button data-act="keptok">Got it</button></div></div>`;
+  return`<div class="kept small"><span class="kept-ok" aria-hidden="true">✓</span> Saved on this device${AB.dir?(AB.status==='ok'?` · backed up to “${esc(AB.name)}”`:AB.status==='needs'?` · <button class="linkbtn" data-act="aballow">Allow backup to “${esc(AB.name)}”</button>`:AB.status==='error'?' · automatic backup failed – see Profile › Backup':''):''}</div>`}
 function pickRestore(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
   i.onchange=async()=>{const f=i.files[0];if(!f)return;let b;
     try{b=JSON.parse(await f.text())}catch(e){toast('That file isn’t a readable backup.');return}
@@ -3152,13 +3259,13 @@ function viewHistory(){
   if(!rides.length)return top+'<p class="muted">No rides yet.</p>';
   return top+`<div class="grid">`+rides.map(r=>{
     const segs=r.segs||[];
-    return`<div class="card" data-act="showride" data-v="${r.id}"><div class="top"><span class="name">${r.name}</span><span class="tag">${new Date(r.date).toLocaleDateString()}</span></div>${segs.length?thumbSVG(segs):''}<div class="small muted">${fmt(r.dur)} · ${r.avg} W avg · NP ${r.np} · TSS ${r.tss}${r.avgHr?' · '+r.avgHr+' bpm':''}${r.sim?' · simulated':''}</div></div>`}).join('')+`</div>
+    return`<div class="card" data-act="showride" data-v="${r.id}"><div class="top"><span class="name hasicon">${pIcon(rSport(r)).replace('class="phead"','class="phead sm"')}<span>${r.name}</span></span><span class="tag">${new Date(r.date).toLocaleDateString()}</span></div>${segs.length?thumbSVG(segs):''}<div class="small muted">${[fmt(r.dur),...rideKeys(r)].join(' · ')}${r.avgHr?' · '+r.avgHr+' bpm':''}${r.sim?' · simulated':''}</div></div>`}).join('')+`</div>
    ${RDB.ok?'':'<p class="small muted">This browser keeps detailed data for your last 8 rides only (for TCX export). Totals are kept for all.</p>'}`;
 }
 function viewSummary(){
   const r=rides.find(x=>x.id===ui.rid)||ui.lastRec;if(!r)return'<p>Ride not found.</p>';
   const est=r.test&&r.best60?Math.round(r.best60*.75):null;
-  return`${ui.lastRec&&ui.lastRec.id===r.id?backupNudge():''}<div class="row" style="margin-bottom:10px"><button data-act="tab" data-v="history">← History</button><h2 style="margin:0 0 0 6px">${r.name}</h2></div>
+  return`${keptLine(r)}${ui.lastRec&&ui.lastRec.id===r.id&&store.get('infoKept')&&!(AB.dir&&AB.status==='ok')?backupNudge():''}<div class="row" style="margin-bottom:10px"><button data-act="tab" data-v="history">← History</button>${pIcon(rSport(r))}<h2 style="margin:0">${r.name}</h2></div>
   ${pbCard(r)}
   <div class="panel"><div class="small muted">${new Date(r.date).toLocaleString()}${r.sim?' · simulated':''}${r.intensity&&r.intensity!==100?' · intensity '+r.intensity+'%':''}</div>
   <div class="stats"><div><span>Time</span><b>${fmt(r.dur)}</b></div>${r.sport==='run'?`<div><span>Distance</span><b>${((r.dist||0)/1000).toFixed(2)} km</b></div><div><span>Avg pace</span><b>${r.dist?fmtPace(r.dist/r.dur*60):'—'} /km</b></div>`:r.sport==='row'?`<div><span>Distance</span><b>${(r.dist||0).toLocaleString()} m</b></div><div><span>Avg split</span><b>${fmtSplit(split(r.avg))}</b></div>`:''}${r.sport==='run'?'':`<div><span>Avg power</span><b>${r.avg} W</b></div>`}${r.sport==='run'?'':`<div><span>NP</span><b>${r.np} W</b></div>`}<div><span>IF</span><b>${r.if}</b></div><div><span>TSS</span><b>${r.tss}</b></div>${r.sport==='run'?'':`<div><span>Work</span><b>${r.kj} kJ</b></div>`}${r.avgHr?`<div><span>Avg / max HR</span><b>${r.avgHr} / ${r.maxHr}</b></div>`:''}<div><span>Best 1 min</span><b>${r.best60} W</b></div></div>
@@ -3178,7 +3285,7 @@ const PLATFORMS={strava:{name:'Strava',url:'https://www.strava.com/upload/select
   intervals:{name:'intervals.icu',url:'https://intervals.icu/'},trainingpeaks:{name:'TrainingPeaks',url:'https://app.trainingpeaks.com/'}};
 function platforms(){const p={...PLATFORMS};if(/^https?:\/\//.test(settings.customUrl||''))p.custom={name:settings.customName||'Custom',url:settings.customUrl};return p}
 const getRide=id=>rides.find(x=>x.id===id)||(ui.lastRec&&ui.lastRec.id===id?ui.lastRec:null);
-function rideText(r){return`${r.name}\n${new Date(r.date).toLocaleString()}\nTime ${fmt(r.dur)} · Avg ${r.avg} W · NP ${r.np} W · IF ${r.if} · TSS ${r.tss} · ${r.kj} kJ${r.avgHr?` · HR avg ${r.avgHr} / max ${r.maxHr}`:''}\nFTP ${r.ftp} W · best 1 min ${r.best60} W\n— ${APP.name}`}
+function rideText(r){return`${r.name}\n${new Date(r.date).toLocaleString()}\n${rSport(r)==='bike'?'':SPORTS[rSport(r)].name+'\n'}Time ${fmt(r.dur)} · ${rideKeys(r,true).join(' · ')}${rSport(r)==='bike'?` · ${r.kj} kJ`:''}${r.avgHr?` · HR avg ${r.avgHr} / max ${r.maxHr}`:''}\n${rSport(r)==='run'?`Threshold pace ${fmtPace(r.ftp)} /km`:rSport(r)==='row'?`Rowing FTP ${r.ftp} W (${fmtSplit(split(r.ftp))} /500 m)`:`FTP ${r.ftp} W · best 1 min ${r.best60} W`}\n— ${APP.name}`}
 function sendTo(id,k){const p=platforms()[k];if(!p)return;exportRide(id);
   if(!navigator.onLine){toast(`Offline – the .fit is saved in your downloads. Upload it to ${p.name} when you’re back online.`);return}
   window.open(p.url,'_blank','noopener');toast(`${p.name} opened – choose the downloaded .fit file there`)}
@@ -3373,7 +3480,7 @@ document.addEventListener('click',e=>{
   if(a==='delplan'){ask(`Delete the plan “${esc(v)}”?`,'Its sessions are deleted too.',{yes:'Delete',danger:true}).then(ok=>{if(ok){customs=customs.filter(c=>c.plan!==v);saveCustoms();ui.group='';render()}})}
   if(a==='shareapp')shareOrCopy(appURL(),APP.name,`${APP.name} – a free, minimalist ERG trainer app. No account, no tracking.`);
   if(a==='copysum')copyText(summaryText(28),'Training summary copied (last 4 weeks).');
-  if(a==='csv'){const bl=new Blob([ridesCSV()],{type:'text/csv'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download=`${APP.name.toLowerCase()}-rides.csv`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+  if(a==='csv'){download(`${APP.name.toLowerCase()}-rides.csv`,ridesCSV(),'text/csv')}
   if(a==='qnum'&&v.startsWith('runPace:')){const d=+v.split(':')[1],sec=Math.max(150,Math.min(600,Math.round(60000/F())+d));profile.runFtp=Math.round(60000/sec*10)/10;store.set('profile',profile);render();return}
   if(a==='abouttab'){ui.aboutTab=v;render();return}
   if(a==='feedback'){ui.view='about';ui.aboutTab='general';render();setTimeout(()=>{const fm=$('#fbForm');if(fm){fm.scrollIntoView({behavior:'smooth',block:'center'});const sj=fm.querySelector('[name=subject]');if(sj&&!sj.value)sj.value=SPORTS[SPORT()].beta?`${SPORTS[SPORT()].name} (beta) – `:'';(fm.querySelector('textarea')||sj)?.focus({preventScroll:true})}},80);return}
@@ -3396,6 +3503,10 @@ document.addEventListener('click',e=>{
   if(a==='smooth'){settings.smooth=+v;store.set('settings',settings);render()}
   if(a==='resumeDo')resumeAct(v);
   if(a==='backup')doBackup();
+  if(a==='keptok'){store.set('infoKept',1);render()}
+  if(a==='abchoose'){abChoose();return}
+  if(a==='aballow'){abAllow();return}
+  if(a==='aboff'){abOff();return}
   if(a==='restore')pickRestore();
   if(a==='restoreDo')doRestore(v);
   if(a==='bksnooze'){store.set('backupSnooze',Date.now()+7*864e5);render()}
@@ -3410,6 +3521,8 @@ document.addEventListener('click',e=>{
     setChoice(w,c);render()}
   if(a==='ride'){const w0=WORKOUTS.find(x=>x.id===ui.wid),sp=wSport(w0),ok=sp==='row'?ROW.connected:sp==='run'?RUN.connected:BT.connected,dev=sp==='row'?'rower':sp==='run'?'treadmill':'trainer';
     if(ok||ui.sim){startRideView();return}
+    const conn=()=>(sp==='row'?connectRower():sp==='run'?connectTreadmill():connectTrainer()).then(()=>render());
+    if(navigator.bluetooth&&BTST.avail===false){btOffModal({dev,ride:true,onConnect:conn,onSim:()=>{ui.sim=true;startRideView()},onOpen:()=>startRideView()});return}
     askModal({title:`Your ${dev} isn’t connected`,text:`Connect it first, or open the session screen anyway – you can connect from there too. To try it without a ${dev}, tick “Simulate”.`,
       buttons:[{v:'conn',label:`Connect ${dev}`,cls:'primary'},{v:'sim',label:'Simulate'},{v:'open',label:'Open anyway'}]}).then(v=>{
       if(v==='conn'){(sp==='row'?connectRower():sp==='run'?connectTreadmill():connectTrainer()).then(()=>render())}
@@ -3418,6 +3531,7 @@ document.addEventListener('click',e=>{
   if(a==='rowusb'){connectRowerUSB();return}
   if(a==='rowdiag'){copyText(ROW.log.join('\n')||'(no USB data yet)','Diagnostics copied – paste them in a message');return}
   if(a==='sportmenu'){closeMenu();const m=$('#sportMenu');sportMenu(m.hidden,b);return}
+  if(a==='btoff'){btOffModal({dev:isRow()?'rower':isRun()?'treadmill':'trainer',onConnect:isRow()?connectRower:isRun()?connectTreadmill:connectTrainer});return}
   if(a==='welcome'){if(ride&&ui.view==='ride'&&ride.started&&!ride.done)return;wlOpen(true);return}
   if(a==='sport'){sportMenu(false);if(SPORTS[v]&&!SPORTS[v].soon&&!(ride&&ui.view==='ride'&&ride.started&&!ride.done)){const ch=v!==SPORT();settings.sport=v;store.set('settings',settings);ui.group=undefined;
     if(ch&&ui.view==='preview'){const w0=WORKOUTS.find(x=>x.id===ui.wid);if(w0&&wSport(w0)!==v)ui.view='workouts'}
@@ -3549,7 +3663,7 @@ document.addEventListener('keydown',e=>{if(WL&&e.key==='Escape')wlClose(null)},t
 render();
 initStorage();
 if(location.hash==='#welcome'||(FIRST_VISIT&&!store.get('welcomed')&&!/^#s=/.test(location.hash)))wlOpen();
-btCheckOnLoad();
+btCheckOnLoad();btWatch();abInit().then(()=>{if(AB.dir&&(ui.view==='profile'||ui.view==='summary'))render()});
 function updateOnline(){document.body.classList.toggle('offline',!navigator.onLine)}
 window.addEventListener('offline',()=>{updateOnline();toast('You’re offline – training keeps working.')});
 window.addEventListener('online',()=>{updateOnline();toast('Back online'+(rides[0]&&Date.now()-rides[0].id<6*3600e3?' – your latest ride can be uploaded from History.':'.'))});
