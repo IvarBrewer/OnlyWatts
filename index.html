@@ -284,6 +284,64 @@ pre.fmt{white-space:pre-wrap;font-size:13px;background:rgba(var(--ink),.05);padd
 .keptinfo{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}.keptinfo h3{margin:0 0 6px;color:var(--ok)}.keptinfo p{margin:0 0 8px;line-height:1.5;max-width:640px}
 .kept{margin:0 0 10px;color:var(--muted)}.kept-ok{color:var(--ok);font-weight:700;margin-right:2px}.kept .linkbtn{color:var(--accent);text-decoration:underline}
 .abrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.abrow>div:first-child{flex:1;min-width:220px}
+/* ===== Top bar in the sport's colour, dithered band underneath (v0.53) ===== */
+body.tb:not(.tb-ride) header{background:var(--tbBar);border-bottom-color:var(--tbBar);backdrop-filter:none;transition:background-color .45s ease}
+body.tb:not(.tb-ride) header,body.tb:not(.tb-ride) header button{color:#fff}
+body.tb:not(.tb-ride) header .muted{color:rgba(255,255,255,.8)}
+/* buttons on the colour: transparent, white text; option: full white borders + bolder text */
+body.tb:not(.tb-ride) header .chip,body.tb:not(.tb-ride) header .menubtn,body.tb:not(.tb-ride) header .sportseg{background:rgba(0,0,0,.10);border-color:rgba(255,255,255,.45)}
+body.tb.tb-white:not(.tb-ride) header .chip,body.tb.tb-white:not(.tb-ride) header .menubtn,body.tb.tb-white:not(.tb-ride) header .sportseg{border-color:#fff;font-weight:600}
+body.tb:not(.tb-ride) .homegrp>button{border-color:rgba(255,255,255,.45)!important;background:rgba(0,0,0,.10)}
+body.tb.tb-white:not(.tb-ride) .homegrp>button{border-color:#fff!important}
+/* the sport half of [Home | Sport]: same white text and the same border as Home, in day and night mode */
+body.tb:not(.tb-ride) header .sportseg,body.tb:not(.tb-ride) header .sportseg .slbl,body.tb:not(.tb-ride) header .sportseg .schev{color:#fff!important}
+body.tb:not(.tb-ride) .homegrp>.sportseg-d{border:1px solid rgba(255,255,255,.45)!important}
+body.tb.tb-white:not(.tb-ride) .homegrp>.sportseg-d{border-color:#fff!important}
+body.tb:not(.tb-ride) header .sportseg svg{color:#fff;fill:currentColor}
+@media (min-width:601px){
+ body.tb:not(.tb-ride):not(.tbc) nav button{color:rgba(255,255,255,.88)}
+ body.tb:not(.tb-ride):not(.tbc) nav button.on{color:#fff;background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.45)}
+ body.tb.tb-white:not(.tb-ride):not(.tbc) nav button{font-weight:600;color:#fff}
+ body.tb.tb-white:not(.tb-ride):not(.tbc) nav button.on{border-color:#fff}
+}
+@media (max-width:600px){ body.tb:not(.tb-ride) nav button{color:var(--text)} }
+body.tbc.tb:not(.tb-ride) nav button{color:var(--text)}
+/* the right-hand block on its own row: start it on the left */
+header.tb-wrapped .chips{margin-left:0}   /* the phone menu opens on a normal panel */
+/* the sport menu opens on a normal panel: normal text colours, in day and night mode */
+body.tb:not(.tb-ride) header .sportmenu button{color:var(--text);font-weight:600}
+body.tb:not(.tb-ride) header .sportmenu button small{color:var(--muted)}
+/* hover on the bar: a half-transparent white border */
+body.tb:not(.tb-ride) header button:not(.brandbtn):hover{border-color:rgba(255,255,255,.5)!important}
+body.tb:not(.tb-ride) header .sportmenu button:hover{border-color:transparent!important}
+/* narrow bar: [☰ Page | sport] – the sport half gets the same border as the menu button, joined in the middle */
+body.tb:not(.tb-ride) header .sportseg-m{background:rgba(0,0,0,.10);border:1px solid rgba(255,255,255,.45)!important;border-left:0!important;color:#fff}
+body.tb.tb-white:not(.tb-ride) header .sportseg-m{border-color:#fff!important}
+body.tb:not(.tb-ride) header .dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+/* the band: under the bar, scrolls away with the page; content sits on top */
+#tbBand{position:fixed;left:0;top:0;width:100%;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges;z-index:0}
+body.tb:not(.tb-ride) main{position:relative;z-index:1}
+#tbFrame{position:absolute;z-index:-1;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
+body.tb-ride #tbFrame,body:not(.tb-frame) #tbFrame{display:none}
+body.tb.tb-frame:not(.tb-ride) main{padding-top:var(--tbGap,16px)}
+body.tb-ride #tbBand{display:none}
+/* narrow bar (logo would end up alone on a row): the phone menu, also on wider screens */
+body.tbc .sportseg-d{display:none}
+body.tbc .homegrp{display:contents}
+body.tbc .homegrp>button:first-child{border-radius:10px;border-color:transparent!important}
+body.tbc .sportseg-m{display:inline-flex;margin-left:-6px}
+body.tbc .sportseg-m .slbl{display:none}
+body.tbc .menubtn{border-top-right-radius:0!important;border-bottom-right-radius:0!important}
+body.tbc header{flex-wrap:nowrap;gap:6px;padding-left:10px;padding-right:10px}
+body.tbc .menubtn{display:flex;align-items:center;gap:8px;padding:8px 12px;font-weight:600;white-space:nowrap;min-width:0}
+body.tbc .menubtn #menuLbl{overflow:hidden;text-overflow:ellipsis;max-width:110px}
+body.tbc nav{display:none;position:absolute;top:calc(100% + 4px);left:10px;right:10px;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.35);z-index:20}
+body.tbc header.open nav{display:flex}
+body.tbc nav button{text-align:left;padding:13px 14px;font-size:16px;border-radius:10px}
+body.tbc nav button.on{background:color-mix(in srgb,var(--accent) 16%,var(--panel2));border-color:transparent;color:var(--text)}
+body.tbc .chips{gap:4px;margin-left:auto;flex-wrap:nowrap}
+body.tbc .chip{padding:7px 9px;font-size:12px;white-space:nowrap}
+
 #gearCtl.dim .gearval{opacity:.45}#mTgt.guide{-webkit-text-fill-color:transparent;-webkit-text-stroke:max(1.5px,.035em) currentColor;paint-order:stroke}#gearCtl button.big svg{width:1.35em;height:1.35em;display:block;margin:auto}button.big{min-width:56px;font-size:24px}
 @media (prefers-reduced-motion:reduce){.gearval.bump{animation:none}}
 .shiftmode .metrics,.shiftmode #rideCv,.shiftmode .crs{touch-action:none;user-select:none;-webkit-user-select:none}
@@ -460,7 +518,7 @@ const settings=Object.assign({beepVol:'talk',course:true,routeMap:true,voice:fal
 /* ===== EDIT ME: your details for the About page ===== */
 const APP={
   name:'OnlyWatts',                       // working title – change here (and in the <title>) to rename
-  version:'0.52',
+  version:'0.53',
   author:'Ivar Brouwer',role:'Digital Product Designer',
   email:'brouwerivar@gmail.com',
   website:'https://www.ivarbrouwer.nl',
@@ -531,6 +589,71 @@ function sportChip(){const m=$('#sportMenu');if(!m)return;const k=SPORT(),lock=!
   m.innerHTML=Object.entries(SPORTS).map(([q,o])=>`<button role="menuitemradio" aria-checked="${q===k}" class="${q===k?'on':''}" style="--sc:${SPORT_COL[q]}" data-act="sport" data-v="${q}" ${o.soon?'disabled':''}><span class="sq" aria-hidden="true">${sIcon(q)}</span><span>${o.name}</span>${o.soon?'<small>coming soon</small>':o.beta?'<small><span class="beta">Beta</span></small>':''}</button>`).join('')}
 function sportMenu(open,btn){const m=$('#sportMenu');if(!m)return;m.hidden=!open;document.querySelectorAll('.sportseg').forEach(b=>b.setAttribute('aria-expanded',String(!!open&&b===btn)));
   if(open&&btn){const r=btn.getBoundingClientRect(),hr=document.querySelector('header').getBoundingClientRect(),w=Math.min(240,innerWidth-20);m.style.top=(r.bottom-hr.top+6)+'px';m.style.left=Math.max(10,Math.min(r.left-hr.left,innerWidth-w-10))+'px';m.style.width=w+'px'}}
+/* ================= Top bar in the sport's colour (v0.53) =================
+   Bar: the sport colour, 35% deeper (white text ≥ 7:1). Under it a fixed dithered band, twice a one-row bar high, fading out along a
+   barely-there landscape (a climb, a swell, seven hills). The page content has a background-coloured frame whose edge dissolves outward
+   and scrolls over the band. Switching sport: a half-second pixel dissolve. During a session the bar stays neutral (colour = zones there). */
+const TBC={deep:.35,amp:.17,px:3,fw:7};
+const TB_BAY=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+const TB_REV=TB_BAY.map(v=>(v*37+11)%64);
+const tbHex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const tbDeep=h=>tbHex(h).map(v=>Math.round(v*(1-TBC.deep)));
+const tbSmooth=(a,b,x)=>{const q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)};
+const TB_EDGE={
+  bike:u=>Math.max(-1,Math.min(1,2*tbSmooth(.08,.92,u)-1+.12*Math.sin(u*34))),          // a climb, with a hint of hairpins
+  row:u=>.7*Math.sin(2*Math.PI*u*1.4+.8)+.3*Math.sin(2*Math.PI*u*3.7+2.1),              // a long, low swell
+  run:u=>{const h=[.55,.85,.6,1,.7,.9,.5],n=h.length,i=Math.min(n-1,Math.floor(u*n));return 2*h[i]*Math.sin(Math.PI*(u*n-i))-1}};   // the seven hills
+const TB={cur:null,sport:null,key:'',raf:0,navNeed:0};
+function tbBand(sp,cw,ch){const a=new Uint8Array(cw*ch),prof=TB_EDGE[sp]||TB_EDGE.bike;
+  for(let x=0;x<cw;x++){const yend=ch*(.78+TBC.amp*prof(x/cw));
+    for(let y=0;y<ch;y++){let d=1-y/yend;if(d<=0)continue;d=.86*Math.pow(d,1.15);if(d>(TB_BAY[(y&7)*8+(x&7)]+.5)/64)a[y*cw+x]=1}}
+  return a}
+function tbPaint(cv,A,B,p,inkA,inkB){const cw=cv.width,ch=cv.height,x=cv.getContext('2d'),id=x.createImageData(cw,ch),o=id.data;
+  for(let y=0;y<ch;y++)for(let q=0;q<cw;q++){const i=y*cw+q,nw=!A||(TB_REV[(y&7)*8+(q&7)]+.5)/64<p,on=nw?B[i]:A[i];if(!on)continue;const c=nw?inkB:inkA,j=i*4;o[j]=c[0];o[j+1]=c[1];o[j+2]=c[2];o[j+3]=255}
+  x.putImageData(id,0,0)}
+function tbFrame(show){const m=$('#app');let fc=$('#tbFrame');
+  if(!show){if(fc)fc.style.display='none';return}
+  if(!fc){fc=document.createElement('canvas');fc.id='tbFrame';fc.setAttribute('aria-hidden','true')}
+  if(fc.parentNode!==m)m.prepend(fc);fc.style.display='';
+  const PX=TBC.px,FW=TBC.fw,cs=getComputedStyle(m),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),gap=parseFloat(cs.paddingTop);
+  const W=m.clientWidth,H=m.scrollHeight,ex=FW*PX,innerL=pl-8,innerR=W-pr+8,innerT=gap-10;
+  fc.style.left=(innerL-ex)+'px';fc.style.top=(innerT-ex)+'px';
+  const cw=Math.ceil((innerR-innerL+2*ex)/PX),ch=Math.ceil((H-innerT+ex)/PX);fc.style.width=cw*PX+'px';fc.style.height=ch*PX+'px';
+  if(fc.width!==cw||fc.height!==ch){fc.width=cw;fc.height=ch}
+  const bg=tbHex((getComputedStyle(document.documentElement).getPropertyValue('--bg')||'#0f1115').trim()),x=fc.getContext('2d'),id=x.createImageData(cw,ch),o=id.data;
+  for(let y=0;y<ch;y++)for(let q=0;q<cw;q++){const dist=Math.hypot(Math.max(FW-q,0,q-(cw-1-FW)),Math.max(FW-y,0));
+    if(dist>0&&(dist>=FW||(1-dist/FW)<=(TB_REV[(y&7)*8+(q&7)]+.5)/64))continue;const j=(y*cw+q)*4;o[j]=bg[0];o[j+1]=bg[1];o[j+2]=bg[2];o[j+3]=255}
+  x.putImageData(id,0,0)}
+function tbLayout(){                              // right-hand block wrapped → start it left; logo alone on a row → the phone menu
+  const h=$('header'),brand=h.querySelector('.brandbtn'),nav=$('#nav'),chips=h.querySelector('.chips'),b=document.body;
+  if(innerWidth<=600){b.classList.remove('tbc');h.classList.remove('tb-wrapped');return}
+  if(!b.classList.contains('tbc')){if(nav.offsetTop>brand.offsetTop+5){TB.navNeed=brand.offsetWidth+nav.scrollWidth+40;b.classList.add('tbc')}}
+  else if(TB.navNeed&&h.clientWidth-32>=TB.navNeed){b.classList.remove('tbc');if(nav.offsetTop>brand.offsetTop+5)b.classList.add('tbc')}
+  h.classList.toggle('tb-wrapped',chips.offsetTop>brand.offsetTop+5)}
+function tbUpdate(force){
+  const b=document.body,ride=ui.view==='ride',hdr=$('header');
+  b.classList.add('tb','tb-white','tb-frame');b.classList.toggle('tb-ride',ride);
+  tbLayout();
+  let cv=$('#tbBand');
+  if(ride){if(cv)cv.style.display='none';tbFrame(false);return}
+  const sp=SPORT(),ink=tbDeep(SPORT_COL[sp]||SPORT_COL.bike);
+  document.documentElement.style.setProperty('--tbBar',`rgb(${ink.join(',')})`);
+  const hh=hdr.getBoundingClientRect().height,band=Math.round(Math.min(hh,58)*2);
+  document.documentElement.style.setProperty('--tbGap',Math.round(band*.62)+'px');
+  if(!cv){cv=document.createElement('canvas');cv.id='tbBand';cv.setAttribute('aria-hidden','true');b.prepend(cv)}
+  cv.style.display='';cv.style.top=Math.round(hh)+'px';cv.style.height=band+'px';
+  tbFrame(true);
+  const cw=Math.ceil(document.documentElement.clientWidth/TBC.px),ch=Math.ceil(band/TBC.px),key=[sp,cw,ch,hh,document.documentElement.dataset.mode].join('|');
+  if(key===TB.key&&!force)return;TB.key=key;
+  const B=tbBand(sp,cw,ch),prev=TB.cur,changed=TB.sport&&TB.sport!==sp;TB.sport=sp;
+  if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+  cancelAnimationFrame(TB.raf);
+  if(changed&&prev&&prev.A.length===B.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const t0=performance.now(),run=n=>{const p=Math.min(1,(n-t0)/450);tbPaint(cv,prev.A,B,p,prev.ink,ink);if(p<1)TB.raf=requestAnimationFrame(run)};TB.raf=requestAnimationFrame(run)}
+  else tbPaint(cv,null,B,1,ink,ink);
+  TB.cur={A:B,ink}}
+{let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>tbUpdate(true),120)})}
+new MutationObserver(()=>tbUpdate(true)).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
 /* page headers start with the sport's squircle – people look at the page title, not the menu, to see where they are (v0.51) */
 const pIcon=(k=SPORT())=>`<span class="phead" style="--sc:${SPORT_COL[k]||SPORT_COL.bike}" title="${SPORTS[k]?SPORTS[k].name:''}" aria-hidden="true">${sIcon(k)}</span>`;
 const isRow=()=>SPORT()==='row',isRun=()=>SPORT()==='run',isBike=()=>SPORT()==='bike';
@@ -2821,7 +2944,7 @@ function ridesCSV(){const D=[5,60,300,1200],h=['date','sport','session','duratio
   const q=v=>v==null?'':/[",;\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v;
   return[h.join(','),...rides.map(r=>{const b=rideBests(r)||{};const run=rSport(r)==='run';return[r.date,SPORTS[rSport(r)].name,r.name,r.dur,r.dist||'',run?'':r.avg,run?'':r.np,r.if,r.tss,r.kj,r.avgHr,r.maxHr,run?'':r.ftp,...D.map(x=>run?'':b[x]),r.sim?1:0].map(q).join(',')})].join('\n')}
 /* ---------- dashboard ---------- */
-const CHANGES=[['0.52','History speaks each sport’s language: distance, split and stroke rate for rowing; distance, pace and step rate for running – also in the summary you copy for your coach or your AI.'],['0.51','Every page title now starts with the icon of the sport you’re in – so you see at a glance whether you’re building a ride, a row or a run.'],['0.50','After your first session the app explains once where it’s kept – on this device – and how to back it up. Downloads now say where they went and what the file is for. And on a computer with Chrome or Edge, the backup can save itself into a folder you choose, after every session.'],['0.49','Bluetooth switched off? The app now tells you on the home screen and before you start – with the two taps to switch it on for your device – and notices by itself when it’s back on.'],['0.48','In a browser that can’t use Bluetooth, the app now says so right away – and points you to the one that can: Chrome or Edge, or Bluefy on iPhone and iPad.'],['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
+const CHANGES=[['0.53','A new top bar: in the colour of your sport, with a pixel-dithered band underneath that changes along when you switch. On narrower screens the menu folds away neatly.'],['0.52','History speaks each sport’s language: distance, split and stroke rate for rowing; distance, pace and step rate for running – also in the summary you copy for your coach or your AI.'],['0.51','Every page title now starts with the icon of the sport you’re in – so you see at a glance whether you’re building a ride, a row or a run.'],['0.50','After your first session the app explains once where it’s kept – on this device – and how to back it up. Downloads now say where they went and what the file is for. And on a computer with Chrome or Edge, the backup can save itself into a folder you choose, after every session.'],['0.49','Bluetooth switched off? The app now tells you on the home screen and before you start – with the two taps to switch it on for your device – and notices by itself when it’s back on.'],['0.48','In a browser that can’t use Bluetooth, the app now says so right away – and points you to the one that can: Chrome or Edge, or Bluefy on iPhone and iPad.'],['0.47','Tap the logo in the top bar to see the welcome screen again; tap anywhere to go back.'],['0.46','The welcome screen’s cyclist got his rear wheel back.'],['0.45','A welcome screen: what OnlyWatts is about, in pixels. Find it again under About.'],['0.44','The session builder now speaks rowing and running: splits per 500 m, pace per km, an incline per block on the treadmill, and the estimated distance of your session.'],['0.43','With ERG off the target stays on screen as outlined numbers – the planned watts to aim for with your cadence and gears. And the gear buttons now shift up and down with arrows.'],['0.42','Your own sport icons, app-styled dialogs everywhere, and Wahoo KICKR CLIMB support: tick it under Profile › Ride settings and the CLIMB follows the grade whenever ERG is off.'],['0.41','Running (beta)! Treadmills and footpods, pace zones, 47 sessions – from walk–run to Yasso 800s, the Zevenheuvelenloop, Egmond and the Dam tot Damloop. Plus quick 15–30 minute sessions for rowing and cycling, a proper end-of-session dialog (save, discard or keep going) and an About page per sport.'],...(ARCADE?[['lab','Arcade: Cave. Tap 🕹 Cave on the ride screen and fly a pixel helicopter through your workout – the cave walls are your zone, in its colour and pattern.']]:[]),['0.39','Your sport now sits right next to Home in the menu bar, in its own colour – tap it to switch between cycling and rowing from any page.'],['0.37','Rowing! Pick 🚣 on the dashboard: Bluetooth rowers and Concept2 (PM5, or PM3/PM4 by USB), splits per 500 m, stroke-rate advice and 36 rowing sessions – from steady state to the Boat Race and the Head of the River Amstel.'],['0.36','A low-battery warning during rides, a clearer clock and the shortcuts as little key blocks.'],['0.35','Tidier ride controls: watts and intensity merged into one Adjust panel (switch W / %), and everything fits on one row.'],['0.34','Shift by swiping: up for a heavier gear, down for a lighter one – on an iPad or with two fingers on a trackpad. A big gear number flashes on screen.'],['0.33','Virtual shifting: 24 gears when ERG is off – on screen, keyboard or a Bluetooth clicker. A Free ride session, and GPX routes with ERG off follow the real gradient.'],['0.32','20/40s and 40/20s next to the 30/30s, and every theme section has its own colour.'],['0.31','Section badges in the shape of the logo, and three more over-under sessions (intro, long, hard) in Aerobic.'],['0.30','Five training sections – Recovery, Endurance, Aerobic, 6- & 2-minute blocks and Sprints – with 40-odd sessions. Workouts now open and close by section.'],['0.29','The logo on Home and About, and a footer with links on the About page.'],['0.28','A logo! And OnlyWatts can now be installed like an app – Chrome/Edge: install icon in the address bar · Android: ⋮ → Install app. (iPad/iPhone: keep using the Bluefy browser – Safari has no Bluetooth.)'],['0.27','Beep volume: whisper, talk or shout – loud enough over music or a race stream (Profile & zones → Ride settings).'],['0.26','Dashboard (this page), session & plan links for coaches and friends, paste sessions from your AI or coach, training summary export. ± watts now count for the rest of the workout.'],
   ['0.24','Route map: the outline of a GPX route with your position – drawn from the file, no map service.'],
   ['0.23','Course profile on the ride screen: where you are on the climb, and how far to the top.'],
   ['0.22','GPX routes become ERG sessions – drop in a ride from Komoot, Strava or Garmin.'],
@@ -2874,7 +2997,8 @@ function exportRide(id,kind='fit'){
 
 /* ================= views ================= */
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3500)}
-function render(){document.body.classList.toggle('rowmode',SPORT()!=='bike');document.body.classList.toggle('runmode',isRun());sportChip();
+function render(){renderView();try{tbUpdate()}catch(e){console.warn('top bar',e)}}
+function renderView(){document.body.classList.toggle('rowmode',SPORT()!=='bike');document.body.classList.toggle('runmode',isRun());sportChip();
   const app=$('#app');
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.view||(ui.view==='preview'&&b.dataset.v==='workouts')));
   document.body.classList.toggle('inride',ui.view==='ride');
